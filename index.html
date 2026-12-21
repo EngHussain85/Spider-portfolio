@@ -1,0 +1,2226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    (function () {
+      var host = location.hostname || "";
+      if (host.slice(-9) === "github.io") {
+        location.replace("https://hussain-spider-portfolio.pages.dev" + location.pathname + location.hash);
+      }
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Eng. Hussain Spider (@EngHussain85) — first-year Computer Science student at Assiut University. Interactive study tools and clean, fast web interfaces." />
+  <title>Eng. Hussain Spider — Computer Science Student</title>
+  <link rel="canonical" href="https://hussain-spider-portfolio.pages.dev/" />
+  <link rel="preload" as="image" href="portrait.jpg?v=2" />
+  <meta name="author" content="Eng. Hussain Spider" />
+  <meta name="theme-color" content="#040711" />
+
+  <!-- Link preview (LinkedIn, WhatsApp, Telegram, X) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Eng. Hussain Spider" />
+  <meta property="og:title" content="Eng. Hussain Spider — Computer Science Student" />
+  <meta property="og:description" content="First-year Computer Science student at Assiut University, Egypt. I build interactive study tools and clean, fast web interfaces." />
+  <meta property="og:url" content="https://hussain-spider-portfolio.pages.dev/" />
+  <meta property="og:image" content="https://hussain-spider-portfolio.pages.dev/og-hero.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Eng. Hussain Spider portfolio — @EngHussain85" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Eng. Hussain Spider — Computer Science Student" />
+  <meta name="twitter:description" content="First-year Computer Science student at Assiut University, Egypt. I build interactive study tools and clean, fast web interfaces." />
+  <meta name="twitter:image" content="https://hussain-spider-portfolio.pages.dev/og-hero.png" />
+
+  <!-- Favicon (inline, no external file) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23040711'/%3E%3Ctext x='32' y='44' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23fbbf24'%3EHS%3C/text%3E%3C/svg%3E" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Hussain Spider",
+      "alternateName": "Eng. Hussain Spider",
+      "url": "https://enghussain85.github.io/Spider-portfolio/",
+      "email": "mailto:hsen.mohamed85@gmail.com",
+      "jobTitle": "Computer Science Student",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Faculty of Computers and Information, Assiut University"
+      },
+      "sameAs": [
+        "https://github.com/EngHussain85",
+        "https://www.linkedin.com/in/engHussain85/"
+      ]
+    }
+  </script>
+  <style>
+    /* =========================================================================
+       Design Tokens
+       Layered deep navy-to-near-black palette with a single gold accent (#fbbf24).
+       ========================================================================= */
+    :root {
+      --bg-base: #040711;
+
+      --glass-bg: rgba(12, 23, 52, 0.6);
+      --glass-bg-strong: rgba(14, 27, 60, 0.74);
+      --glass-bg-hover: rgba(18, 34, 74, 0.84);
+      --glass-border: rgba(226, 232, 240, 0.13);
+      --glass-border-top: rgba(255, 255, 255, 0.18);
+      --glass-border-hover: rgba(251, 191, 36, 0.56);
+      --glass-shadow:
+        0 18px 42px -20px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --accent: #fbbf24;
+      --accent-soft: rgba(251, 191, 36, 0.12);
+      --accent-glow: rgba(251, 191, 36, 0.22);
+
+      --radius-card: 18px;
+      --radius-pill: 999px;
+      --max-width: 1200px;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+    }
+
+    /* =========================================================================
+       Reset & Base Styles
+       ========================================================================= */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(ellipse 90% 60% at 50% -12%, rgba(28, 52, 118, 0.6) 0%, transparent 65%),
+        radial-gradient(ellipse 65% 50% at 92% 30%, rgba(16, 36, 86, 0.42) 0%, transparent 62%),
+        radial-gradient(ellipse 60% 50% at 8% 72%, rgba(12, 26, 64, 0.48) 0%, transparent 65%),
+        linear-gradient(180deg, #070d1f 0%, #050914 50%, #040711 100%);
+      color: var(--text-primary);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+
+    /* =========================================================================
+       Global GPU-Composited Cursor Glow (follows mouse smoothly everywhere)
+       Uses transform: translate3d only — zero layout/repaint cost.
+       ========================================================================= */
+    .cursor-glow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transform: translate3d(-500px, -500px, 0);
+      background: radial-gradient(
+        circle,
+        rgba(251, 191, 36, 0.14) 0%,
+        rgba(251, 191, 36, 0.055) 36%,
+        transparent 68%
+      );
+      will-change: transform, opacity;
+      transition: opacity 0.35s ease;
+    }
+
+    .cursor-glow.is-active {
+      opacity: 1;
+    }
+
+    /* Hide cursor glow on touch-only devices */
+    @media (hover: none) {
+      .cursor-glow {
+        display: none;
+      }
+    }
+    /* Main content sits cleanly above the ambient glow layer */
+    main,
+    .footer {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* GPU-accelerated Scroll Progress Beam (uses scaleX, zero layout cost) */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    .scroll-progress__bar {
+      width: 100%;
+      height: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, rgba(251, 191, 36, 0.45), var(--accent));
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.6);
+      will-change: transform;
+    }
+
+    /* =========================================================================
+       1. Hero Section & Spider-Web Background Motif (Hero Only)
+       Nothing is placed above Hussain Spider.
+       ========================================================================= */
+    .hero {
+      position: relative;
+      min-height: 74vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 72px 0 68px;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(226, 232, 240, 0.08);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(560px, 82%);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.55), transparent);
+      pointer-events: none;
+    }
+
+    .hero-web {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+      will-change: transform;
+    }
+
+    .hero-web svg {
+      width: min(1040px, 152vw);
+      height: auto;
+      opacity: 0.13;
+      color: var(--text-primary);
+      mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 1) 28%, rgba(0, 0, 0, 0) 72%);
+      -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 1) 28%, rgba(0, 0, 0, 0) 72%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .hero-name {
+      font-size: clamp(2.85rem, 8.2vw, 5.8rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      color: var(--accent);
+      margin-bottom: 16px;
+      min-height: 1.08em;
+      text-shadow: 0 0 34px rgba(251, 191, 36, 0.24);
+    }
+
+    .typing-caret {
+      display: inline-block;
+      width: 3px;
+      height: 0.82em;
+      margin-left: 5px;
+      vertical-align: -0.07em;
+      background-color: var(--accent);
+      opacity: 0.9;
+      transition: opacity 0.3s ease;
+    }
+
+    .typing-caret.is-hidden {
+      opacity: 0;
+    }
+
+    /* Handle + "Same username everywhere" placed directly beneath the name */
+    .hero-identity {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 22px;
+    }
+
+    .hero-identity__note {
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .hero-identity__handle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: clamp(1rem, 2vw, 1.18rem);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+      padding: 7px 18px;
+      border-radius: var(--radius-pill);
+      background: rgba(12, 23, 52, 0.72);
+      border: 1px solid var(--glass-border);
+      transition: border-color 0.22s ease, color 0.22s ease;
+    }
+
+    .hero-identity__handle:hover {
+      border-color: var(--glass-border-hover);
+      color: var(--accent);
+    }
+
+    .hero-tagline {
+      font-size: clamp(1.12rem, 2.5vw, 1.45rem);
+      color: var(--text-secondary);
+      max-width: 640px;
+      margin: 0 auto 34px;
+      line-height: 1.58;
+      font-weight: 400;
+    }
+
+    /* =========================================================================
+       Larger Signature Split Contact Badge (GitHub Left / LinkedIn Right)
+       ========================================================================= */
+    .split-badge {
+      display: inline-flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: 0;
+      border-radius: var(--radius-pill);
+      transition: gap 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      max-width: 100%;
+    }
+
+    .split-badge__half {
+      position: relative;
+      overflow: hidden;
+      flex: 1 1 0;
+      min-width: 185px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 17px 30px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-size: 1.08rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      background: var(--glass-bg-strong);
+      border: 1px solid rgba(226, 232, 240, 0.16);
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition:
+        border-radius 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.22s ease,
+        background-color 0.22s ease,
+        color 0.22s ease,
+        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Lightweight sheen sweep on hover */
+    .split-badge__half::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        transparent 28%,
+        rgba(251, 191, 36, 0.18) 50%,
+        transparent 72%
+      );
+      transform: translate3d(-120%, 0, 0);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .split-badge__half:hover::after,
+    .split-badge__half:focus-visible::after {
+      transform: translate3d(120%, 0, 0);
+    }
+
+    .split-badge__half--left {
+      border-radius: var(--radius-pill) 0 0 var(--radius-pill);
+      border-right-width: 0.5px;
+    }
+
+    .split-badge__half--mid {
+      border-radius: 0;
+      border-left-width: 0.5px;
+      border-right-width: 0.5px;
+    }
+
+    .split-badge__half--right {
+      border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+      border-left-width: 0.5px;
+    }
+
+    /* Hero call-to-action stack: social row + email under it */
+    .hero-cta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-email {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 500;
+      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .hero-email svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .hero-email:hover,
+    .hero-email:focus-visible {
+      color: var(--accent);
+      border-color: var(--glass-border-hover);
+      background: var(--accent-soft);
+      transform: translate3d(0, -2px, 0);
+    }
+
+    .split-badge__half svg {
+      width: 23px;
+      height: 23px;
+      flex-shrink: 0;
+      transition: transform 0.22s ease;
+    }
+
+    .split-badge__half:hover svg {
+      transform: scale(1.08);
+    }
+
+    .split-badge:hover,
+    .split-badge:focus-within {
+      gap: 18px;
+    }
+
+    .split-badge:hover .split-badge__half--left,
+    .split-badge:focus-within .split-badge__half--left {
+      border-radius: var(--radius-pill);
+      border-right-width: 1px;
+      transform: translate3d(-2px, 0, 0);
+    }
+
+    .split-badge:hover .split-badge__half--right,
+    .split-badge:focus-within .split-badge__half--right {
+      border-radius: var(--radius-pill);
+      border-left-width: 1px;
+      transform: translate3d(2px, 0, 0);
+    }
+
+    .split-badge:hover .split-badge__half--mid,
+    .split-badge:focus-within .split-badge__half--mid {
+      border-radius: var(--radius-pill);
+      border-left-width: 1px;
+      border-right-width: 1px;
+    }
+
+    .split-badge__half:hover,
+    .split-badge__half:focus-visible {
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-hover);
+      color: var(--accent);
+    }
+
+    /* =========================================================================
+       Shared Sections & Fast Glass Cards
+       ========================================================================= */
+    .section {
+      padding: 62px 0;
+    }
+
+    .section__header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .section__num {
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .section__title {
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+    }
+
+    .section__line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(251, 191, 36, 0.38), rgba(226, 232, 240, 0.06), transparent);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+    }
+
+    .is-visible .section__line {
+      transform: scaleX(1);
+    }
+
+    .glass-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-top-color: var(--glass-border-top);
+      border-radius: var(--radius-card);
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 34px;
+      transition:
+        border-color 0.22s ease,
+        background-color 0.22s ease,
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+        /* =========================================================================
+       2. About + Highlights Strip (2 Balanced Cards)
+       ========================================================================= */
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    .about-photo {
+      justify-self: center;
+      width: 150px;
+      max-width: 100%;
+      margin: 0;
+    }
+
+    .about-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid rgba(251, 191, 36, 0.55);
+      background: rgba(12, 23, 52, 0.6);
+      box-shadow:
+        0 0 0 7px rgba(251, 191, 36, 0.07),
+        0 18px 38px -18px rgba(0, 0, 0, 0.85),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .about-text {
+      color: var(--text-secondary);
+      font-size: 1.08rem;
+      line-height: 1.82;
+    }
+
+    .about-text + .about-text {
+      margin-top: 16px;
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .highlight-card {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .highlight-card__value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .highlight-card__label {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    /* =========================================================================
+       3. Projects (2 Featured Cards: Physics Lab & Golden Exams)
+       ========================================================================= */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding: 30px;
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.7), transparent);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+        .project-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .project-card__index {
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .project-card__icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      transition: color 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, transform 0.22s ease;
+    }
+
+        .project-card__icon svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .project-card__title {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      transition: color 0.22s ease;
+    }
+
+        .project-card__desc {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      line-height: 1.72;
+      margin-bottom: 26px;
+      flex-grow: 1;
+    }
+
+    .key-num {
+      color: var(--accent);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .project-card__meta {
+      padding-top: 20px;
+      border-top: 1px solid rgba(226, 232, 240, 0.1);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .project-card__stack {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      letter-spacing: 0.01em;
+    }
+
+    .project-card__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--glass-border);
+      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .project-card__link:hover,
+    .project-card__link:focus-visible {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .project-card__link svg {
+      width: 15px;
+      height: 15px;
+      transition: transform 0.2s ease;
+    }
+
+    .project-card__link:hover svg {
+      transform: translate3d(2px, -2px, 0);
+    }
+
+    .project-card__status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(226, 232, 240, 0.12);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    /* =========================================================================
+       4. Skills
+       ========================================================================= */
+    .skills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .skill-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 23px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      font-weight: 500;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .skill-pill svg {
+      width: 17px;
+      height: 17px;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+        /* =========================================================================
+       5. Footer
+       ========================================================================= */
+    .footer {
+      padding: 34px 0 40px;
+      border-top: 1px solid rgba(226, 232, 240, 0.08);
+    }
+
+    .footer__inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .footer__name {
+      color: var(--text-primary);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .footer__handle-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      text-align: right;
+    }
+
+    .footer__note {
+      margin-top: 5px;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+    }
+
+    .footer__handle {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .footer__brand {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .footer__role {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer__links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .footer__link svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .footer__link:hover,
+    .footer__link:focus-visible {
+      color: var(--accent);
+      border-color: var(--glass-border-hover);
+      background: var(--accent-soft);
+      transform: translate3d(0, -2px, 0);
+    }
+
+    .footer__link:hover svg,
+    .footer__link:focus-visible svg {
+      color: var(--accent);
+    }
+
+    @media (max-width: 520px) {
+      .footer__handle-wrap {
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      .footer__inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .footer__links {
+        width: 100%;
+      }
+
+      .footer__link {
+        font-size: 0.82rem;
+        padding: 9px 13px;
+      }
+    }
+
+    /* =========================================================================
+       Feather-Light Bi-Directional Scroll Reveal (Pure GPU opacity + transform)
+       Zero blur filters = buttery 60–120fps scrolling.
+       ========================================================================= */
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0);
+      transition:
+        opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
+        transform 0.52s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s);
+    }
+
+    .reveal-item {
+      opacity: 0;
+      transform: translate3d(0, 16px, 0);
+      transition:
+        opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1) var(--item-delay, 0s),
+        transform 0.48s cubic-bezier(0.22, 1, 0.36, 1) var(--item-delay, 0s);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .reveal.is-visible .reveal-item {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .cursor-glow {
+        display: none;
+      }
+      .reveal,
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .section__line {
+        transform: scaleX(1);
+        transition: none;
+      }
+      .split-badge,
+      .split-badge__half,
+      .split-badge__half::after,
+      .glass-card,
+      .skill-pill,
+      .typing-caret {
+        transition: none;
+      }
+    }
+
+    /* =========================================================================
+       Responsive Breakpoints (360px base, 768px tablet, 1024px+ desktop)
+       ========================================================================= */
+    @media (max-width: 520px) {
+      .container {
+        padding: 0 18px;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 56px 0 52px;
+      }
+
+      .split-badge {
+        width: 100%;
+        max-width: 340px;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .split-badge__half {
+        min-width: 0;
+        padding: 15px 20px;
+        font-size: 0.98rem;
+        gap: 9px;
+        border-radius: var(--radius-pill);
+        border: 1px solid rgba(226, 232, 240, 0.16);
+      }
+
+      .split-badge:hover,
+      .split-badge:focus-within {
+        gap: 10px;
+      }
+
+      .hero-email {
+        font-size: 0.85rem;
+        padding: 9px 14px;
+      }
+
+      .glass-card,
+      .project-card {
+        padding: 26px;
+      }
+
+      .section {
+        padding: 46px 0;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 32px;
+      }
+
+      .about-inner {
+        grid-template-columns: 200px 1fr;
+        gap: 28px;
+        align-items: center;
+      }
+
+      .about-photo {
+        justify-self: start;
+        width: 200px;
+      }
+
+      .highlights-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .about-layout {
+        grid-template-columns: 1.45fr 1fr;
+        align-items: stretch;
+      }
+
+      .about-inner {
+        grid-template-columns: 220px 1fr;
+      }
+
+      .about-photo {
+        width: 220px;
+      }
+
+      .highlights-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =========================================================================
+       MOTION LAYER — transform/opacity only, GPU-friendly, reduced-motion safe
+       ========================================================================= */
+    :root {
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Ambient aurora glow behind the content (fixed, transform-only drift) */
+    .bg-aurora {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bg-aurora span {
+      position: absolute;
+      display: block;
+      border-radius: 50%;
+      will-change: transform;
+    }
+
+    .bg-aurora__one {
+      width: 62vmax;
+      height: 62vmax;
+      left: -22vmax;
+      top: -26vmax;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.1) 0%, rgba(251, 191, 36, 0.035) 42%, transparent 68%);
+      animation: auroraDriftA 26s ease-in-out infinite alternate;
+    }
+
+    .bg-aurora__two {
+      width: 56vmax;
+      height: 56vmax;
+      right: -20vmax;
+      bottom: -24vmax;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.09) 0%, rgba(59, 130, 246, 0.03) 45%, transparent 70%);
+      animation: auroraDriftB 32s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraDriftA {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(7vmax, 5vmax, 0) scale(1.12); }
+    }
+
+    @keyframes auroraDriftB {
+      from { transform: translate3d(0, 0, 0) scale(1.06); }
+      to { transform: translate3d(-6vmax, -5vmax, 0) scale(0.94); }
+    }
+
+    /* The web itself drifts very slowly (JS parallax stays on the wrapper) */
+    .hero-web svg {
+      animation: webDrift 30s ease-in-out infinite alternate;
+    }
+
+    @keyframes webDrift {
+      from { transform: rotate(-1.2deg) scale(1); }
+      to { transform: rotate(1.8deg) scale(1.05); }
+    }
+
+    /* Every spoke and ring draws itself once on load, spokes first */
+    .hero-web line,
+    .hero-web polygon {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: drawStroke 2s cubic-bezier(0.33, 0, 0.25, 1) forwards;
+      animation-delay: calc(var(--i, 0) * 0.13s);
+    }
+
+    @keyframes drawStroke {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Floating gold dust in the hero */
+    .hero-dust {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .hero-dust i {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: rgba(251, 191, 36, 0.65);
+      box-shadow: 0 0 9px rgba(251, 191, 36, 0.5);
+      opacity: 0;
+      animation: dustFloat var(--dur, 12s) ease-in-out var(--delay, 0s) infinite;
+      will-change: transform, opacity;
+    }
+
+    @keyframes dustFloat {
+      0% { opacity: 0; transform: translate3d(0, 26px, 0) scale(0.5); }
+      22% { opacity: 0.8; }
+      65% { opacity: 0.4; }
+      100% { opacity: 0; transform: translate3d(var(--dx, 16px), -96px, 0) scale(1); }
+    }
+
+    /* Hero content entrance */
+    .hero-content > * {
+      animation: riseIn 0.85s var(--ease-out) both;
+    }
+
+    .hero-content > *:nth-child(1) { animation-delay: 0.05s; }
+    .hero-content > *:nth-child(2) { animation-delay: 0.18s; }
+    .hero-content > *:nth-child(3) { animation-delay: 0.3s; }
+    .hero-content > *:nth-child(4) { animation-delay: 0.42s; }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translate3d(0, 18px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    /* Gentle float wrapper (transform only, never on a hover-transformed node) */
+    .float {
+      animation: floatDrift var(--float-dur, 8.6s) ease-in-out var(--float-delay, 0s) infinite alternate;
+      will-change: transform;
+    }
+
+    @keyframes floatDrift {
+      from {
+        transform: translate3d(0, calc(-1 * var(--float-a, 18px)), 0) rotate(calc(-1 * var(--float-r, 1.1deg)));
+      }
+      to {
+        transform: translate3d(0, var(--float-a, 18px), 0) rotate(var(--float-r, 1.1deg));
+      }
+    }
+
+    /* One-time light sheen across a glass panel when it reveals */
+    .glass-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 34%, rgba(251, 191, 36, 0.13) 50%, transparent 66%);
+      transform: translate3d(-120%, 0, 0);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .is-visible .glass-card::after {
+      animation: sheen 1s var(--ease-out) 0.25s 1;
+    }
+
+    @keyframes sheen {
+      0% { opacity: 0; transform: translate3d(-120%, 0, 0); }
+      22% { opacity: 1; }
+      100% { opacity: 0; transform: translate3d(120%, 0, 0); }
+    }
+
+    /* =========================================================================
+       3D Flip Project Cards
+       ========================================================================= */
+    .flip {
+      position: relative;
+      height: 100%;
+      perspective: 1500px;
+      border-radius: var(--radius-card);
+    }
+
+    .flip:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 8px;
+    }
+
+    .flip .float,
+    .flip__inner {
+      height: 100%;
+    }
+
+    .flip .float {
+      transform-style: preserve-3d;
+    }
+
+    .flip__inner {
+      display: grid;
+      transform-style: preserve-3d;
+      transition: transform 0.85s var(--ease-out);
+      will-change: transform;
+    }
+
+    .flip__face {
+      grid-area: 1 / 1;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .flip__face--back {
+      transform: rotateY(180deg);
+    }
+
+    .flip.is-flipped .flip__inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      opacity: 0.55;
+      transition: opacity 0.25s ease, color 0.25s ease;
+    }
+
+    .flip-cue svg {
+      width: 13px;
+      height: 13px;
+    }
+
+        .project-card--back {
+      gap: 18px;
+    }
+
+    .back-label {
+      margin: 0;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      opacity: 0.85;
+    }
+
+    .chip-row {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .chip-row li {
+      font-size: 0.8rem;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.035);
+      color: var(--text-secondary);
+    }
+
+    .project-card--back .project-card__meta {
+      margin-top: auto;
+      justify-content: flex-end;
+    }
+
+    /* Stretch helpers so wrapped cards keep filling their grid cell */
+    .highlights-grid > .reveal-item,
+    .highlights-grid .float {
+      height: 100%;
+    }
+
+    .skill-cell {
+      display: inline-flex;
+    }
+
+    /* =========================================================================
+       Depth: slight tilt, per-card Z, and light scroll parallax
+       ========================================================================= */
+    .flip {
+      cursor: pointer;
+    }
+
+    .flip.is-flipped .flip__inner {
+      transform: rotateY(180deg);
+    }
+
+    /* =========================================================================
+       Reduced motion: every added animation collapses to a static final state
+       ========================================================================= */
+    @media (prefers-reduced-motion: reduce) {
+      .bg-aurora span,
+      .hero-web svg,
+      .hero-dust i,
+      .float,
+      .hero-content > *,
+      .glass-card::after,
+      .flip-cue {
+        animation: none !important;
+      }
+
+      .hero-web line,
+      .hero-web polygon {
+        animation: none !important;
+        stroke-dashoffset: 0;
+      }
+
+      .hero-dust i {
+        opacity: 0;
+      }
+
+      .hero-content > * {
+        opacity: 1;
+        transform: none;
+      }
+
+      .flip__inner {
+        transition: none;
+      }
+
+      [data-depth] {
+        translate: none !important;
+      }
+    }
+
+    /* Flip card: left group in the top row */
+    .project-card__lead {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Back face: "what's inside" list */
+    .project-card--back {
+      gap: 14px;
+    }
+
+    .project-card--back .project-card__title {
+      font-size: 1.35rem;
+      margin-bottom: 0;
+    }
+
+    .fact-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .fact-list li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .fact-list li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 0.52em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px rgba(251, 191, 36, 0.55);
+    }
+  </style>
+
+  <!-- Cloudflare Web Analytics: pages.dev only (github.io redirects here) -->
+  <script>
+    (function () {
+      if ((location.hostname || "").indexOf("pages.dev") === -1) return;
+      var beacon = document.createElement("script");
+      beacon.type = "module";
+      beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+      beacon.setAttribute("data-cf-beacon", '{"token": "42d4ffd1611545de945ed19edefa4893"}');
+      document.head.appendChild(beacon);
+    })();
+  </script>
+  <!-- End Cloudflare Web Analytics -->
+
+  <!-- No-JS fallback: everything is visible, nothing waits on an observer -->
+  <noscript>
+    <style>
+      .reveal,
+      .reveal-item {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .hero-web line,
+      .hero-web polygon {
+        stroke-dashoffset: 0 !important;
+        animation: none !important;
+      }
+    </style>
+  </noscript>
+</head>
+<body>
+  <!-- Slow ambient aurora glow -->
+  <div class="bg-aurora" aria-hidden="true">
+    <span class="bg-aurora__one"></span>
+    <span class="bg-aurora__two"></span>
+  </div>
+
+
+  <!-- Single global GPU-accelerated glowing cursor aura across the entire page -->
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Ultra-thin glowing scroll progress line -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <main>
+    <!-- 1. Hero — Nothing above Hussain Spider -->
+    <header class="hero" id="hero" aria-label="Introduction">
+      <!-- Thin geometric spider-web line motif restricted to the hero background -->
+      <div class="hero-web" id="hero-web" aria-hidden="true">
+        <svg viewBox="0 0 900 900" fill="none" stroke="currentColor" stroke-width="0.9">
+          <g stroke-opacity="0.9">
+            <line pathLength="1" style="--i:0" x1="450" y1="450" x2="450" y2="20" />
+            <line pathLength="1" style="--i:1" x1="450" y1="450" x2="615" y2="53" />
+            <line pathLength="1" style="--i:2" x1="450" y1="450" x2="754" y2="146" />
+            <line pathLength="1" style="--i:3" x1="450" y1="450" x2="847" y2="285" />
+            <line pathLength="1" style="--i:4" x1="450" y1="450" x2="880" y2="450" />
+            <line pathLength="1" style="--i:5" x1="450" y1="450" x2="847" y2="615" />
+            <line pathLength="1" style="--i:6" x1="450" y1="450" x2="754" y2="754" />
+            <line pathLength="1" style="--i:7" x1="450" y1="450" x2="615" y2="847" />
+            <line pathLength="1" style="--i:8" x1="450" y1="450" x2="450" y2="880" />
+            <line pathLength="1" style="--i:9" x1="450" y1="450" x2="285" y2="847" />
+            <line pathLength="1" style="--i:10" x1="450" y1="450" x2="146" y2="754" />
+            <line pathLength="1" style="--i:11" x1="450" y1="450" x2="53" y2="615" />
+            <line pathLength="1" style="--i:12" x1="450" y1="450" x2="20" y2="450" />
+            <line pathLength="1" style="--i:13" x1="450" y1="450" x2="53" y2="285" />
+            <line pathLength="1" style="--i:14" x1="450" y1="450" x2="146" y2="146" />
+            <line pathLength="1" style="--i:15" x1="450" y1="450" x2="285" y2="53" />
+          </g>
+          <polygon pathLength="1" style="--i:17" points="450,365 483,372 510,390 528,417 535,450 528,483 510,510 483,528 450,535 417,528 390,510 372,483 365,450 372,417 390,390 417,372" />
+          <polygon pathLength="1" style="--i:18" points="450,290 511,302 563,337 598,389 610,450 598,511 563,563 511,598 450,610 389,598 337,563 302,511 290,450 302,389 337,337 389,302" />
+          <polygon pathLength="1" style="--i:19" points="450,210 542,228 620,280 672,358 690,450 672,542 620,620 542,672 450,690 358,672 280,620 228,542 210,450 228,358 280,280 358,228" />
+          <polygon pathLength="1" style="--i:20" points="450,125 574,150 680,220 750,326 775,450 750,574 680,680 574,750 450,775 326,750 220,680 150,574 125,450 150,326 220,220 326,150" />
+          <polygon pathLength="1" style="--i:21" points="450,40 607,71 740,160 829,293 860,450 829,607 740,740 607,829 450,860 293,829 160,740 71,607 40,450 71,293 160,160 293,71" />
+        </svg>
+      </div>
+
+      <!-- Floating gold dust -->
+      <div class="hero-dust" aria-hidden="true">
+        <i style="left:9%; top:28%; --dur:13s; --delay:-2s; --dx:20px"></i>
+        <i style="left:22%; top:62%; --dur:16s; --delay:-6s; --dx:-24px"></i>
+        <i style="left:33%; top:18%; --dur:11s; --delay:-4s; --dx:14px"></i>
+        <i style="left:46%; top:74%; --dur:15s; --delay:-9s; --dx:26px"></i>
+        <i style="left:58%; top:32%; --dur:14s; --delay:-1s; --dx:-18px"></i>
+        <i style="left:67%; top:58%; --dur:17s; --delay:-7s; --dx:22px"></i>
+        <i style="left:78%; top:22%; --dur:12s; --delay:-5s; --dx:-20px"></i>
+        <i style="left:88%; top:66%; --dur:15s; --delay:-3s; --dx:16px"></i>
+        <i style="left:51%; top:12%; --dur:10s; --delay:-8s; --dx:12px"></i>
+      </div>
+
+      <div class="container hero-content">
+        <h1 class="hero-name" aria-label="Hussain Spider">
+          <span id="typed-name">Hussain Spider</span><span class="typing-caret" id="typing-caret" aria-hidden="true"></span>
+        </h1>
+
+        <div class="hero-identity">
+          <span class="hero-identity__note">Same username everywhere</span>
+          <span class="hero-identity__handle">@EngHussain85</span>
+        </div>
+
+        <p class="hero-tagline">
+          Turning complex problems into simple, effective solutions.
+        </p>
+
+        <!-- Contact row (GitHub / LinkedIn / Telegram) with the email under it -->
+        <div class="hero-cta">
+        <nav class="split-badge" aria-label="Contact links">
+          <a
+                      class="split-badge__half split-badge__half--left"
+                      href="https://github.com/EngHussain85"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="GitHub profile for EngHussain85"
+                    >
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+                      </svg>
+                      <span>GitHub</span>
+                    </a>
+
+          <a
+                      class="split-badge__half split-badge__half--mid"
+                      href="https://t.me/EngHussain85"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Telegram for EngHussain85"
+                    >
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M21.7 3.3 2.9 10.6c-1.1.4-1.1 1.1-.2 1.4l4.8 1.5 1.8 5.6c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.4c.3-1.2-.4-1.8-1.2-1.5ZM9.6 14.1l9-5.7c.4-.3.8-.1.5.2l-7.6 6.9-.3 3-1.6-4.4Z" />
+                      </svg>
+                      <span>Telegram</span>
+                    </a>
+
+          <a
+                      class="split-badge__half split-badge__half--right"
+                      href="https://www.linkedin.com/in/engHussain85/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="LinkedIn profile for engHussain85"
+                    >
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                      </svg>
+                      <span>LinkedIn</span>
+                    </a>
+        </nav>
+
+        <a
+          class="hero-email"
+          href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hsen.mohamed85@gmail.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Email Eng. Hussain Spider on Gmail"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
+            <path d="m3 7 9 6 9-6" />
+          </svg>
+          <span>hsen.mohamed85@gmail.com</span>
+        </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. About -->
+    <section id="about" class="section reveal" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section__header" data-depth="6">
+          <span class="section__num">01</span>
+          <h2 id="about-heading" class="section__title">About</h2>
+          <span class="section__line" aria-hidden="true"></span>
+        </div>
+
+        <div class="about-layout">
+          <div class="float" style="--float-dur: 8.8s; --float-delay: -2.1s; --float-a: 18px; --float-r: 1.1deg">
+            <div class="glass-card reveal-item" style="--item-delay: 0.05s" data-depth="12">
+            <div class="about-inner">
+            <figure class="about-photo">
+              <img src="portrait.jpg?v=2" alt="Hussain Mohamed" width="600" height="600" loading="eager" decoding="async" />
+            </figure>
+            <div class="about-copy">
+            <p class="about-text reveal-item" style="--item-delay: 0.14s">
+              I'm a first-year Computer Science student at the Faculty of Computers and Information, Assiut University, Egypt (<span class="key-num">2026/2027</span>).
+            </p>
+            <p class="about-text reveal-item" style="--item-delay: 0.17s">
+              Driven by C++, algorithmic problem-solving, and CS50 foundations, I focus on crafting clean, dependable interfaces built for real-world use.
+            </p>
+            <p class="about-text reveal-item" style="--item-delay: 0.24s">
+              As the leader of my entire year, I bring order to chaos — structuring learning materials, building interactive web pages, and shipping practical digital tools that make studying faster and clearer for students.
+            </p>
+            </div>
+            </div>
+            </div>
+          </div>
+
+          <div class="highlights-grid" aria-label="Quick highlights">
+            <div class="reveal-item" style="--item-delay: 0.24s" data-depth="26">
+              <div class="float" style="--float-dur: 9.6s; --float-delay: -3.4s; --float-a: 20px; --float-r: -1.1deg">
+                <div class="glass-card highlight-card">
+                        <span class="highlight-card__value">C++ &amp; Web Development</span>
+                        <span class="highlight-card__label">Problem-solving logic paired with sharp UI craft</span>
+                </div>
+              </div>
+            </div>
+            <div class="reveal-item" style="--item-delay: 0.14s" data-depth="16">
+              <div class="float" style="--float-dur: 8.4s; --float-delay: -1.2s; --float-a: 17px; --float-r: 1.2deg">
+                <div class="glass-card highlight-card">
+                        <span class="highlight-card__value">Year Leader</span>
+                        <span class="highlight-card__label">Leading the entire CS batch at Assiut University</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Projects (Physics Lab & Golden Exams) -->
+    <section id="projects" class="section reveal" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section__header" data-depth="6">
+          <span class="section__num">02</span>
+          <h2 id="projects-heading" class="section__title">Projects</h2>
+          <span class="section__line" aria-hidden="true"></span>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: Physics Lab -->
+          <article class="flip reveal-item" style="--item-delay: 0.08s" data-depth="18" tabindex="0" role="group" aria-label="Physics Lab project card. Press Enter to flip for what is inside.">
+            <div class="float" style="--float-dur: 7.6s; --float-delay: -0.6s; --float-a: 16px; --float-r: 1.35deg">
+              <div class="flip__inner">
+
+                <!-- Front: the original card content -->
+                <div class="flip__face flip__face--front glass-card project-card">
+                  <div class="project-card__top">
+                    <div class="project-card__lead">
+                      <span class="project-card__index">01</span>
+                      <span class="flip-cue" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M3 12a9 9 0 0 1 15.5-6.2" />
+                          <path d="M21 3v6h-6" />
+                          <path d="M21 12a9 9 0 0 1-15.5 6.2" />
+                          <path d="M3 21v-6h6" />
+                        </svg>
+                        <span>Flip</span>
+                      </span>
+                    </div>
+                    <span class="project-card__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="12" cy="12" r="2.2" />
+                          <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(35 12 12)" />
+                          <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-35 12 12)" />
+                        </svg>
+                      </span>
+                  </div>
+
+                  <h3 class="project-card__title">Physics Lab</h3>
+                  <p class="project-card__desc">
+                    Interactive site for the physics practical exam covering <span class="key-num">8</span> mechanics and heat experiments with step-by-step simulations, quizzes, and clear summaries designed for real student use.
+                  </p>
+
+                  <div class="project-card__meta">
+                    <p class="project-card__stack">HTML · CSS · JavaScript</p>
+                    <a
+                      class="project-card__link"
+                      href="https://physics-lab-heat-mech.hsen-mohamed85.workers.dev/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Open Physics Lab live site in a new tab"
+                    >
+                      <span>Open live site</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 17L17 7" />
+                        <path d="M7 7h10v10" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Back: what is inside + stack + action -->
+                <div class="flip__face flip__face--back glass-card project-card project-card--back" aria-hidden="true">
+                  <div class="project-card__top">
+                    <div class="project-card__lead">
+                      <span class="project-card__index">01</span>
+                      <span class="flip-cue" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M3 12a9 9 0 0 1 15.5-6.2" />
+                          <path d="M21 3v6h-6" />
+                          <path d="M21 12a9 9 0 0 1-15.5 6.2" />
+                          <path d="M3 21v-6h6" />
+                        </svg>
+                        <span>Flip</span>
+                      </span>
+                    </div>
+                  </div>
+                  <h4 class="project-card__title">Physics Lab</h4>
+                  <p class="back-label">What's inside</p>
+                  <ul class="fact-list">
+                    <li><span class="key-num">8</span> mechanics &amp; heat experiments</li>
+                    <li>Step-by-step simulations</li>
+                    <li>Quizzes and clear summaries</li>
+                  </ul>
+                  <ul class="chip-row">
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                  </ul>
+                  <div class="project-card__meta">
+                    <a
+                      class="project-card__link"
+                      href="https://physics-lab-heat-mech.hsen-mohamed85.workers.dev/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Open Physics Lab live site in a new tab"
+                    >
+                      <span>Open live site</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 17L17 7" />
+                        <path d="M7 7h10v10" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Golden Exams -->
+          <article class="flip reveal-item" style="--item-delay: 0.18s" data-depth="10" tabindex="0" role="group" aria-label="Golden Exams project card. Press Enter to flip for what is inside.">
+            <div class="float" style="--float-dur: 9.1s; --float-delay: -4.2s; --float-a: 22px; --float-r: -1.45deg">
+              <div class="flip__inner">
+
+                <!-- Front: the original card content -->
+                <div class="flip__face flip__face--front glass-card project-card">
+                  <div class="project-card__top">
+                    <div class="project-card__lead">
+                      <span class="project-card__index">02</span>
+                      <span class="flip-cue" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M3 12a9 9 0 0 1 15.5-6.2" />
+                          <path d="M21 3v6h-6" />
+                          <path d="M21 12a9 9 0 0 1-15.5 6.2" />
+                          <path d="M3 21v-6h6" />
+                        </svg>
+                        <span>Flip</span>
+                      </span>
+                    </div>
+                    <span class="project-card__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="3" y="4" width="18" height="16" rx="2.5" />
+                          <path d="M8 9h8" />
+                          <path d="M8 13h5" />
+                          <path d="M15 15.5l1.3 1.3 2.7-2.8" />
+                        </svg>
+                      </span>
+                  </div>
+
+                  <h3 class="project-card__title">Golden Exams</h3>
+                  <p class="project-card__desc">
+                    A single unified platform that gathers online subject exams behind one front door — with a dedicated card per subject, chapters, midterms, finals, timers, instant scoring, and explained answers.
+                  </p>
+
+                  <div class="project-card__meta">
+                    <p class="project-card__stack">HTML · CSS · JavaScript</p>
+                    <span class="project-card__status">Status: in development</span>
+                  </div>
+                </div>
+
+                <!-- Back: what is inside + stack + action -->
+                <div class="flip__face flip__face--back glass-card project-card project-card--back" aria-hidden="true">
+                  <div class="project-card__top">
+                    <div class="project-card__lead">
+                      <span class="project-card__index">02</span>
+                      <span class="flip-cue" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M3 12a9 9 0 0 1 15.5-6.2" />
+                          <path d="M21 3v6h-6" />
+                          <path d="M21 12a9 9 0 0 1-15.5 6.2" />
+                          <path d="M3 21v-6h6" />
+                        </svg>
+                        <span>Flip</span>
+                      </span>
+                    </div>
+                  </div>
+                  <h4 class="project-card__title">Golden Exams</h4>
+                  <p class="back-label">What's inside</p>
+                  <ul class="fact-list">
+                    <li>A dedicated card per subject</li>
+                    <li>Chapters, midterms, finals</li>
+                    <li>Timers, instant scoring, explained answers</li>
+                  </ul>
+                  <ul class="chip-row">
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                  </ul>
+                  <div class="project-card__meta">
+                    <span class="project-card__status">Status: in development</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Skills -->
+    <section id="skills" class="section reveal" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section__header" data-depth="6">
+          <span class="section__num">03</span>
+          <h2 id="skills-heading" class="section__title">Skills</h2>
+          <span class="section__line" aria-hidden="true"></span>
+        </div>
+
+        <div class="skills-row" role="list" aria-label="Technical skills and platforms" data-depth="8">
+          <span class="skill-cell reveal-item" style="--item-delay: 0.02s" role="listitem">
+            <span class="float" style="--float-dur: 8.2s; --float-delay: -1.8s; --float-a: 18px; --float-r: 1.2deg">
+              <span class="skill-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 21V4" />
+                <path d="M5 5h13l-2.4 4.3L18 13.6H5" />
+              </svg>
+              <span>Leadership</span>
+              </span>
+            </span>
+          </span>
+
+          <span class="skill-cell reveal-item" style="--item-delay: 0.04s" role="listitem">
+            <span class="float" style="--float-dur: 7.2s; --float-delay: -0.4s; --float-a: 16px; --float-r: 1.05deg">
+              <span class="skill-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+              <span>C++</span>
+              </span>
+            </span>
+          </span>
+
+          <span class="skill-cell reveal-item" style="--item-delay: 0.09s" role="listitem">
+            <span class="float" style="--float-dur: 7.4s; --float-delay: -2.5s; --float-a: 19px; --float-r: -1.3deg">
+              <span class="skill-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2v4" />
+                <path d="m16.2 7.8 2.9-2.9" />
+                <path d="M18 12h4" />
+                <path d="m16.2 16.2 2.9 2.9" />
+                <path d="M12 18v4" />
+                <path d="m4.9 19.1 2.9-2.9" />
+                <path d="M2 12h4" />
+                <path d="m4.9 4.9 2.9 2.9" />
+              </svg>
+              <span>Problem Solving</span>
+              </span>
+            </span>
+          </span>
+
+          <span class="skill-cell reveal-item" style="--item-delay: 0.14s" role="listitem">
+            <span class="float" style="--float-dur: 9.4s; --float-delay: -3.3s; --float-a: 21px; --float-r: -1.4deg">
+              <span class="skill-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M2 12h20" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" />
+              </svg>
+              <span>HTML / CSS / JavaScript</span>
+              </span>
+            </span>
+          </span>
+
+          <span class="skill-cell reveal-item" style="--item-delay: 0.19s" role="listitem">
+            <span class="float" style="--float-dur: 8.1s; --float-delay: -0.7s; --float-a: 16px; --float-r: 1.0deg">
+              <span class="skill-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M3 9h18" />
+                <path d="M9 21V9" />
+              </svg>
+              <span>Interactive UI</span>
+              </span>
+            </span>
+          </span>
+
+          <span class="skill-cell reveal-item" style="--item-delay: 0.24s" role="listitem">
+            <span class="float" style="--float-dur: 9.9s; --float-delay: -4.1s; --float-a: 22px; --float-r: 1.5deg">
+              <span class="skill-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+              </svg>
+              <span>Cloudflare Workers</span>
+              </span>
+            </span>
+          </span>
+
+          <span class="skill-cell reveal-item" style="--item-delay: 0.29s" role="listitem">
+            <span class="float" style="--float-dur: 7.9s; --float-delay: -1.1s; --float-a: 17px; --float-r: 1.15deg">
+              <span class="skill-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+              </svg>
+              <span>CS50</span>
+              </span>
+            </span>
+          </span>
+
+          <span class="skill-cell reveal-item" style="--item-delay: 0.34s" role="listitem">
+            <span class="float" style="--float-dur: 8.7s; --float-delay: -2.2s; --float-a: 18px; --float-r: -1.25deg">
+              <span class="skill-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="10" width="4" height="10" rx="1" />
+                <rect x="10" y="4" width="4" height="16" rx="1" />
+                <rect x="17" y="13" width="4" height="7" rx="1" />
+              </svg>
+              <span>Codeforces</span>
+              </span>
+            </span>
+          </span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5. Footer -->
+  <footer class="footer reveal">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <span class="footer__name">Hussain Spider</span>
+          <span class="footer__role">Computer Science student · Assiut University, Egypt</span>
+          <span class="footer__note">SAME USERNAME EVERYWHERE · @EngHussain85</span>
+        </div>
+
+        <nav class="footer__links" aria-label="Contact links">
+          <a class="footer__link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hsen.mohamed85@gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email Eng. Hussain Spider on Gmail">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
+              <path d="m3 7 9 6 9-6" />
+            </svg>
+            <span>hsen.mohamed85@gmail.com</span>
+          </a>
+
+          <a class="footer__link" href="https://github.com/EngHussain85" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile for EngHussain85">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+            </svg>
+            <span>GitHub</span>
+          </a>
+
+          <a class="footer__link" href="https://www.linkedin.com/in/engHussain85/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile for engHussain85">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+          <a class="footer__link" href="https://t.me/EngHussain85" target="_blank" rel="noopener noreferrer" aria-label="Telegram for EngHussain85">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M21.7 3.3 2.9 10.6c-1.1.4-1.1 1.1-.2 1.4l4.8 1.5 1.8 5.6c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.4c.3-1.2-.4-1.8-1.2-1.5ZM9.6 14.1l9-5.7c.4-.3.8-.1.5.2l-7.6 6.9-.3 3-1.6-4.4Z" />
+            </svg>
+            <span>Telegram</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var prefersReducedMotion = window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var hasFinePointer = window.matchMedia &&
+        window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+      /* -----------------------------------------------------------------------
+         1. Typing effect for Hussain Spider once on load
+         ----------------------------------------------------------------------- */
+      var nameEl = document.getElementById("typed-name");
+      var caretEl = document.getElementById("typing-caret");
+      var fullName = nameEl ? nameEl.textContent : "";
+
+      if (nameEl && caretEl && !prefersReducedMotion && fullName.length > 0) {
+        nameEl.textContent = "";
+        var index = 0;
+
+        function typeNext() {
+          if (index < fullName.length) {
+            nameEl.textContent += fullName.charAt(index);
+            index += 1;
+            window.setTimeout(typeNext, 58);
+          } else {
+            window.setTimeout(function () {
+              caretEl.classList.add("is-hidden");
+            }, 600);
+          }
+        }
+
+        window.setTimeout(typeNext, 160);
+      } else if (caretEl) {
+        caretEl.classList.add("is-hidden");
+      }
+
+      /* -----------------------------------------------------------------------
+         2. GPU-Accelerated Scroll Progress Line (rAF-throttled)
+         ----------------------------------------------------------------------- */
+      var progressBar = document.getElementById("scroll-progress-bar");
+      var scrollTicking = false;
+
+      function updateProgress() {
+        var scrollTop = window.scrollY || document.documentElement.scrollTop;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+        if (progressBar) {
+          progressBar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+        }
+        scrollTicking = false;
+      }
+
+      window.addEventListener("scroll", function () {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          window.requestAnimationFrame(updateProgress);
+        }
+      }, { passive: true });
+      window.addEventListener("resize", updateProgress, { passive: true });
+      updateProgress();
+
+      /* -----------------------------------------------------------------------
+         3. Feather-Light Bi-Directional Scroll Reveal (down AND up)
+         ----------------------------------------------------------------------- */
+      var revealTargets = document.querySelectorAll(".reveal");
+
+      if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+        revealTargets.forEach(function (el) {
+          el.classList.add("is-visible");
+        });
+      } else {
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+              } else {
+                entry.target.classList.remove("is-visible");
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+        );
+
+        revealTargets.forEach(function (el) {
+          observer.observe(el);
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+         4. 3D Flip Cards - click / tap / Enter-Space only (no hover flip)
+         ----------------------------------------------------------------------- */
+      var flipCards = document.querySelectorAll(".flip");
+
+      flipCards.forEach(function (card) {
+        function setFlipped(state) {
+          card.classList.toggle("is-flipped", state);
+        }
+
+        card.addEventListener("click", function (e) {
+          if (e.target.closest && e.target.closest("a")) return;
+          setFlipped(!card.classList.contains("is-flipped"));
+        });
+
+        card.addEventListener("keydown", function (e) {
+          if (e.target !== card) return;
+          if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return;
+          e.preventDefault();
+          setFlipped(!card.classList.contains("is-flipped"));
+        });
+      });
+
+
+      /* -----------------------------------------------------------------------
+         5. Global Smooth Cursor Glow + Hero Web Parallax (Sleeps when idle!)
+         Single transform-only loop = 0% CPU when mouse stops, ultra silky.
+         ----------------------------------------------------------------------- */
+      if (!prefersReducedMotion && hasFinePointer) {
+        var glow = document.getElementById("cursor-glow");
+        var heroWeb = document.getElementById("hero-web");
+        var halfGlow = 220;
+
+        var targetX = window.innerWidth * 0.5;
+        var targetY = window.innerHeight * 0.5;
+        var curX = targetX;
+        var curY = targetY;
+        var rafId = null;
+
+        function animateGlow() {
+          var dx = targetX - curX;
+          var dy = targetY - curY;
+          curX += dx * 0.16;
+          curY += dy * 0.16;
+
+          if (glow) {
+            glow.style.transform =
+              "translate3d(" + (curX - halfGlow).toFixed(1) + "px, " + (curY - halfGlow).toFixed(1) + "px, 0)";
+          }
+
+          if (heroWeb && window.scrollY < window.innerHeight) {
+            var nx = (curX / window.innerWidth - 0.5) * 2;
+            var ny = (curY / window.innerHeight - 0.5) * 2;
+            heroWeb.style.transform =
+              "translate3d(" + (nx * -10).toFixed(1) + "px, " + (ny * -8).toFixed(1) + "px, 0)";
+          }
+
+          // Stop the loop completely once settled to save CPU & battery
+          if (Math.abs(dx) > 0.35 || Math.abs(dy) > 0.35) {
+            rafId = window.requestAnimationFrame(animateGlow);
+          } else {
+            rafId = null;
+          }
+        }
+
+        function wakeGlow() {
+          if (rafId === null) {
+            rafId = window.requestAnimationFrame(animateGlow);
+          }
+        }
+
+        window.addEventListener("pointermove", function (e) {
+          if (e.pointerType !== "mouse") return;
+          targetX = e.clientX;
+          targetY = e.clientY;
+          if (glow && !glow.classList.contains("is-active")) {
+            curX = targetX;
+            curY = targetY;
+            glow.classList.add("is-active");
+          }
+          wakeGlow();
+        }, { passive: true });
+
+        document.addEventListener("pointerleave", function () {
+          if (glow) glow.classList.remove("is-active");
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+         6. Light scroll parallax for the depth layers. Uses the `translate`
+            property so it never fights the reveal transform or the float loop,
+            and every rect is read before anything is written (no layout thrash).
+         ----------------------------------------------------------------------- */
+      var depthEls = Array.prototype.slice.call(document.querySelectorAll("[data-depth]"));
+
+      if (!prefersReducedMotion && depthEls.length) {
+        var depthBase = [];
+        var parallaxTicking = false;
+
+        function measureDepth() {
+          depthEls.forEach(function (el) {
+            el.style.translate = "none";
+          });
+          depthEls.forEach(function (el, i) {
+            var rect = el.getBoundingClientRect();
+            depthBase[i] = {
+              top: rect.top + (window.scrollY || 0),
+              half: rect.height / 2,
+              depth: parseFloat(el.getAttribute("data-depth")) || 0
+            };
+          });
+        }
+
+        function applyDepth() {
+          var vh = window.innerHeight || 1;
+          var mid = (window.scrollY || 0) + vh / 2;
+          for (var i = 0; i < depthEls.length; i++) {
+            var b = depthBase[i];
+            if (!b) continue;
+            var ratio = (b.top + b.half - mid) / vh;
+            if (ratio > 1) ratio = 1;
+            if (ratio < -1) ratio = -1;
+            depthEls[i].style.translate = "0 " + (ratio * b.depth).toFixed(1) + "px";
+          }
+          parallaxTicking = false;
+        }
+
+        function onDepthScroll() {
+          if (parallaxTicking) return;
+          parallaxTicking = true;
+          window.requestAnimationFrame(applyDepth);
+        }
+
+        measureDepth();
+        applyDepth();
+        window.addEventListener("scroll", onDepthScroll, { passive: true });
+        window.addEventListener("resize", function () {
+          measureDepth();
+          applyDepth();
+        }, { passive: true });
+      }
+    })();
+  </script>
+</body>
+</html>
