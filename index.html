@@ -232,7 +232,7 @@
     .hero-web svg {
       width: min(1040px, 152vw);
       height: auto;
-      opacity: 0.11;
+      opacity: 0.13;
       color: var(--text-primary);
       mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 1) 28%, rgba(0, 0, 0, 0) 72%);
       -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 1) 28%, rgba(0, 0, 0, 0) 72%);
@@ -1048,12 +1048,400 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* =========================================================================
+       MOTION LAYER — transform/opacity only, GPU-friendly, reduced-motion safe
+       ========================================================================= */
+    :root {
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Ambient aurora glow behind the content (fixed, transform-only drift) */
+    .bg-aurora {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bg-aurora span {
+      position: absolute;
+      display: block;
+      border-radius: 50%;
+      will-change: transform;
+    }
+
+    .bg-aurora__one {
+      width: 62vmax;
+      height: 62vmax;
+      left: -22vmax;
+      top: -26vmax;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.1) 0%, rgba(251, 191, 36, 0.035) 42%, transparent 68%);
+      animation: auroraDriftA 26s ease-in-out infinite alternate;
+    }
+
+    .bg-aurora__two {
+      width: 56vmax;
+      height: 56vmax;
+      right: -20vmax;
+      bottom: -24vmax;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.09) 0%, rgba(59, 130, 246, 0.03) 45%, transparent 70%);
+      animation: auroraDriftB 32s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraDriftA {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(7vmax, 5vmax, 0) scale(1.12); }
+    }
+
+    @keyframes auroraDriftB {
+      from { transform: translate3d(0, 0, 0) scale(1.06); }
+      to { transform: translate3d(-6vmax, -5vmax, 0) scale(0.94); }
+    }
+
+    /* The web itself drifts very slowly (JS parallax stays on the wrapper) */
+    .hero-web svg {
+      animation: webDrift 30s ease-in-out infinite alternate;
+    }
+
+    @keyframes webDrift {
+      from { transform: rotate(-1.2deg) scale(1); }
+      to { transform: rotate(1.8deg) scale(1.05); }
+    }
+
+    /* Every spoke and ring draws itself once on load, spokes first */
+    .hero-web line,
+    .hero-web polygon {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: drawStroke 1.5s var(--ease-out) forwards;
+      animation-delay: calc(var(--i, 0) * 0.045s);
+    }
+
+    @keyframes drawStroke {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Floating gold dust in the hero */
+    .hero-dust {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .hero-dust i {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: rgba(251, 191, 36, 0.65);
+      box-shadow: 0 0 9px rgba(251, 191, 36, 0.5);
+      opacity: 0;
+      animation: dustFloat var(--dur, 12s) ease-in-out var(--delay, 0s) infinite;
+      will-change: transform, opacity;
+    }
+
+    @keyframes dustFloat {
+      0% { opacity: 0; transform: translate3d(0, 26px, 0) scale(0.5); }
+      22% { opacity: 0.8; }
+      65% { opacity: 0.4; }
+      100% { opacity: 0; transform: translate3d(var(--dx, 16px), -96px, 0) scale(1); }
+    }
+
+    /* Hero content entrance */
+    .hero-content > * {
+      animation: riseIn 0.85s var(--ease-out) both;
+    }
+
+    .hero-content > *:nth-child(1) { animation-delay: 0.05s; }
+    .hero-content > *:nth-child(2) { animation-delay: 0.18s; }
+    .hero-content > *:nth-child(3) { animation-delay: 0.3s; }
+    .hero-content > *:nth-child(4) { animation-delay: 0.42s; }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translate3d(0, 18px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    /* Gentle float wrapper (transform only, never on a hover-transformed node) */
+    .float {
+      animation: floatY var(--float-dur, 7s) ease-in-out var(--float-delay, 0s) infinite alternate;
+      will-change: transform;
+    }
+
+    @keyframes floatY {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(0, var(--float-y, -9px), 0); }
+    }
+
+    /* One-time light sheen across a glass panel when it reveals */
+    .glass-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 34%, rgba(251, 191, 36, 0.13) 50%, transparent 66%);
+      transform: translate3d(-120%, 0, 0);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .is-visible .glass-card::after {
+      animation: sheen 1s var(--ease-out) 0.25s 1;
+    }
+
+    @keyframes sheen {
+      0% { opacity: 0; transform: translate3d(-120%, 0, 0); }
+      22% { opacity: 1; }
+      100% { opacity: 0; transform: translate3d(120%, 0, 0); }
+    }
+
+    /* =========================================================================
+       3D Flip Project Cards
+       ========================================================================= */
+    .flip {
+      position: relative;
+      height: 100%;
+      perspective: 1500px;
+      border-radius: var(--radius-card);
+    }
+
+    .flip:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 8px;
+    }
+
+    .flip .float,
+    .flip__inner {
+      height: 100%;
+    }
+
+    .flip .float {
+      transform-style: preserve-3d;
+    }
+
+    .flip__inner {
+      display: grid;
+      transform-style: preserve-3d;
+      transition: transform 0.85s var(--ease-out);
+      will-change: transform;
+    }
+
+    .flip__face {
+      grid-area: 1 / 1;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .flip__face--back {
+      transform: rotateY(180deg);
+    }
+
+    .flip.is-flipped .flip__inner {
+      transform: rotateY(180deg);
+    }
+
+    /* Faces keep the glass look but drop the generic hover lift */
+    .flip .project-card:hover {
+      transform: none;
+    }
+
+    .flip-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      opacity: 0.55;
+      transition: opacity 0.25s ease, color 0.25s ease;
+    }
+
+    .flip-cue svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .flip:hover .flip-cue {
+      opacity: 1;
+      color: var(--accent);
+    }
+
+    .project-card--back {
+      gap: 18px;
+    }
+
+    .project-card__ghost {
+      position: absolute;
+      top: 4px;
+      right: 18px;
+      font-size: 5rem;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.05em;
+      color: rgba(251, 191, 36, 0.11);
+      pointer-events: none;
+    }
+
+    .back-label {
+      margin: 0;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      opacity: 0.85;
+    }
+
+    .chip-row {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .chip-row li {
+      font-size: 0.8rem;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.035);
+      color: var(--text-secondary);
+    }
+
+    .project-card--back .project-card__meta {
+      margin-top: auto;
+      justify-content: flex-end;
+    }
+
+    /* Stretch helpers so wrapped cards keep filling their grid cell */
+    .highlights-grid > .reveal-item,
+    .highlights-grid .float {
+      height: 100%;
+    }
+
+    .skill-cell {
+      display: inline-flex;
+    }
+
+    /* =========================================================================
+       Reduced motion: every added animation collapses to a static final state
+       ========================================================================= */
+    @media (prefers-reduced-motion: reduce) {
+      .bg-aurora span,
+      .hero-web svg,
+      .hero-dust i,
+      .float,
+      .hero-content > *,
+      .glass-card::after,
+      .flip-cue {
+        animation: none !important;
+      }
+
+      .hero-web line,
+      .hero-web polygon {
+        animation: none !important;
+        stroke-dashoffset: 0;
+      }
+
+      .hero-dust i {
+        opacity: 0;
+      }
+
+      .hero-content > * {
+        opacity: 1;
+        transform: none;
+      }
+
+      .flip__inner {
+        transition: none;
+      }
+    }
+
+    /* Flip card: left group in the top row */
+    .project-card__lead {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Back face: "what's inside" list */
+    .project-card--back {
+      gap: 14px;
+    }
+
+    .project-card--back .project-card__title {
+      font-size: 1.35rem;
+      margin-bottom: 0;
+    }
+
+    .project-card--back .project-card__ghost {
+      font-size: 4rem;
+      top: 8px;
+    }
+
+    .fact-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .fact-list li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .fact-list li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 0.52em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px rgba(251, 191, 36, 0.55);
+    }
   </style>
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "aa6845992e5f4756a04f35a837c54cb4"}'></script>
   <!-- End Cloudflare Web Analytics -->
+
+  <!-- No-JS fallback: everything is visible, nothing waits on an observer -->
+  <noscript>
+    <style>
+      .reveal,
+      .reveal-item {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .hero-web line,
+      .hero-web polygon {
+        stroke-dashoffset: 0 !important;
+        animation: none !important;
+      }
+    </style>
+  </noscript>
 </head>
 <body>
+  <!-- Slow ambient aurora glow -->
+  <div class="bg-aurora" aria-hidden="true">
+    <span class="bg-aurora__one"></span>
+    <span class="bg-aurora__two"></span>
+  </div>
+
   <!-- Single global GPU-accelerated glowing cursor aura across the entire page -->
   <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
 
@@ -1069,29 +1457,42 @@
       <div class="hero-web" id="hero-web" aria-hidden="true">
         <svg viewBox="0 0 900 900" fill="none" stroke="currentColor" stroke-width="0.9">
           <g stroke-opacity="0.9">
-            <line x1="450" y1="450" x2="450" y2="20" />
-            <line x1="450" y1="450" x2="615" y2="53" />
-            <line x1="450" y1="450" x2="754" y2="146" />
-            <line x1="450" y1="450" x2="847" y2="285" />
-            <line x1="450" y1="450" x2="880" y2="450" />
-            <line x1="450" y1="450" x2="847" y2="615" />
-            <line x1="450" y1="450" x2="754" y2="754" />
-            <line x1="450" y1="450" x2="615" y2="847" />
-            <line x1="450" y1="450" x2="450" y2="880" />
-            <line x1="450" y1="450" x2="285" y2="847" />
-            <line x1="450" y1="450" x2="146" y2="754" />
-            <line x1="450" y1="450" x2="53" y2="615" />
-            <line x1="450" y1="450" x2="20" y2="450" />
-            <line x1="450" y1="450" x2="53" y2="285" />
-            <line x1="450" y1="450" x2="146" y2="146" />
-            <line x1="450" y1="450" x2="285" y2="53" />
+            <line pathLength="1" style="--i:0" x1="450" y1="450" x2="450" y2="20" />
+            <line pathLength="1" style="--i:1" x1="450" y1="450" x2="615" y2="53" />
+            <line pathLength="1" style="--i:2" x1="450" y1="450" x2="754" y2="146" />
+            <line pathLength="1" style="--i:3" x1="450" y1="450" x2="847" y2="285" />
+            <line pathLength="1" style="--i:4" x1="450" y1="450" x2="880" y2="450" />
+            <line pathLength="1" style="--i:5" x1="450" y1="450" x2="847" y2="615" />
+            <line pathLength="1" style="--i:6" x1="450" y1="450" x2="754" y2="754" />
+            <line pathLength="1" style="--i:7" x1="450" y1="450" x2="615" y2="847" />
+            <line pathLength="1" style="--i:8" x1="450" y1="450" x2="450" y2="880" />
+            <line pathLength="1" style="--i:9" x1="450" y1="450" x2="285" y2="847" />
+            <line pathLength="1" style="--i:10" x1="450" y1="450" x2="146" y2="754" />
+            <line pathLength="1" style="--i:11" x1="450" y1="450" x2="53" y2="615" />
+            <line pathLength="1" style="--i:12" x1="450" y1="450" x2="20" y2="450" />
+            <line pathLength="1" style="--i:13" x1="450" y1="450" x2="53" y2="285" />
+            <line pathLength="1" style="--i:14" x1="450" y1="450" x2="146" y2="146" />
+            <line pathLength="1" style="--i:15" x1="450" y1="450" x2="285" y2="53" />
           </g>
-          <polygon points="450,365 483,372 510,390 528,417 535,450 528,483 510,510 483,528 450,535 417,528 390,510 372,483 365,450 372,417 390,390 417,372" />
-          <polygon points="450,290 511,302 563,337 598,389 610,450 598,511 563,563 511,598 450,610 389,598 337,563 302,511 290,450 302,389 337,337 389,302" />
-          <polygon points="450,210 542,228 620,280 672,358 690,450 672,542 620,620 542,672 450,690 358,672 280,620 228,542 210,450 228,358 280,280 358,228" />
-          <polygon points="450,125 574,150 680,220 750,326 775,450 750,574 680,680 574,750 450,775 326,750 220,680 150,574 125,450 150,326 220,220 326,150" />
-          <polygon points="450,40 607,71 740,160 829,293 860,450 829,607 740,740 607,829 450,860 293,829 160,740 71,607 40,450 71,293 160,160 293,71" />
+          <polygon pathLength="1" style="--i:14" points="450,365 483,372 510,390 528,417 535,450 528,483 510,510 483,528 450,535 417,528 390,510 372,483 365,450 372,417 390,390 417,372" />
+          <polygon pathLength="1" style="--i:15" points="450,290 511,302 563,337 598,389 610,450 598,511 563,563 511,598 450,610 389,598 337,563 302,511 290,450 302,389 337,337 389,302" />
+          <polygon pathLength="1" style="--i:16" points="450,210 542,228 620,280 672,358 690,450 672,542 620,620 542,672 450,690 358,672 280,620 228,542 210,450 228,358 280,280 358,228" />
+          <polygon pathLength="1" style="--i:17" points="450,125 574,150 680,220 750,326 775,450 750,574 680,680 574,750 450,775 326,750 220,680 150,574 125,450 150,326 220,220 326,150" />
+          <polygon pathLength="1" style="--i:18" points="450,40 607,71 740,160 829,293 860,450 829,607 740,740 607,829 450,860 293,829 160,740 71,607 40,450 71,293 160,160 293,71" />
         </svg>
+      </div>
+
+      <!-- Floating gold dust -->
+      <div class="hero-dust" aria-hidden="true">
+        <i style="left:9%; top:28%; --dur:13s; --delay:-2s; --dx:20px"></i>
+        <i style="left:22%; top:62%; --dur:16s; --delay:-6s; --dx:-24px"></i>
+        <i style="left:33%; top:18%; --dur:11s; --delay:-4s; --dx:14px"></i>
+        <i style="left:46%; top:74%; --dur:15s; --delay:-9s; --dx:26px"></i>
+        <i style="left:58%; top:32%; --dur:14s; --delay:-1s; --dx:-18px"></i>
+        <i style="left:67%; top:58%; --dur:17s; --delay:-7s; --dx:22px"></i>
+        <i style="left:78%; top:22%; --dur:12s; --delay:-5s; --dx:-20px"></i>
+        <i style="left:88%; top:66%; --dur:15s; --delay:-3s; --dx:16px"></i>
+        <i style="left:51%; top:12%; --dur:10s; --delay:-8s; --dx:12px"></i>
       </div>
 
       <div class="container hero-content">
@@ -1215,63 +1616,156 @@
 
         <div class="projects-grid">
           <!-- Project 1: Physics Lab -->
-          <article class="glass-card project-card reveal-item" style="--item-delay: 0.08s">
-            <div class="project-card__top">
-              <span class="project-card__index">01</span>
-              <span class="project-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="2.2" />
-                  <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(35 12 12)" />
-                  <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-35 12 12)" />
-                </svg>
-              </span>
-            </div>
+          <article class="flip reveal-item" style="--item-delay: 0.08s" tabindex="0" role="group" aria-label="Physics Lab project card. Press Enter to flip for what is inside.">
+            <div class="float" style="--float-dur: 7.5s; --float-delay: -1.4s; --float-y: -7px">
+              <div class="flip__inner">
 
-            <h3 class="project-card__title">Physics Lab</h3>
-            <p class="project-card__desc">
-              Interactive site for the physics practical exam covering <span class="key-num">8</span> mechanics and heat experiments with step-by-step simulations, quizzes, and clear summaries designed for real student use.
-            </p>
+                <!-- Front: the original card content -->
+                <div class="flip__face flip__face--front glass-card project-card">
+                  <div class="project-card__top">
+                    <div class="project-card__lead">
+                      <span class="project-card__index">01</span>
+                      <span class="flip-cue" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M3 12a9 9 0 0 1 15.5-6.2" />
+                          <path d="M21 3v6h-6" />
+                          <path d="M21 12a9 9 0 0 1-15.5 6.2" />
+                          <path d="M3 21v-6h6" />
+                        </svg>
+                        <span>Flip</span>
+                      </span>
+                    </div>
+                    <span class="project-card__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="12" cy="12" r="2.2" />
+                          <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(35 12 12)" />
+                          <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-35 12 12)" />
+                        </svg>
+                      </span>
+                  </div>
 
-            <div class="project-card__meta">
-              <p class="project-card__stack">HTML · CSS · JavaScript · Cloudflare Workers</p>
-              <a
-                class="project-card__link"
-                href="https://physics-lab-heat-mech.hsen-mohamed85.workers.dev/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Open Physics Lab live site in a new tab"
-              >
-                <span>Open live site</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M7 17L17 7" />
-                  <path d="M7 7h10v10" />
-                </svg>
-              </a>
+                  <h3 class="project-card__title">Physics Lab</h3>
+                  <p class="project-card__desc">
+                    Interactive site for the physics practical exam covering <span class="key-num">8</span> mechanics and heat experiments with step-by-step simulations, quizzes, and clear summaries designed for real student use.
+                  </p>
+
+                  <div class="project-card__meta">
+                    <p class="project-card__stack">HTML · CSS · JavaScript · Cloudflare Workers</p>
+                    <a
+                      class="project-card__link"
+                      href="https://physics-lab-heat-mech.hsen-mohamed85.workers.dev/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Open Physics Lab live site in a new tab"
+                    >
+                      <span>Open live site</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 17L17 7" />
+                        <path d="M7 7h10v10" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Back: what is inside + stack + action -->
+                <div class="flip__face flip__face--back glass-card project-card project-card--back" aria-hidden="true">
+                  <span class="project-card__ghost" aria-hidden="true">01</span>
+                  <h4 class="project-card__title">Physics Lab</h4>
+                  <p class="back-label">What's inside</p>
+                  <ul class="fact-list">
+                    <li><span class="key-num">8</span> mechanics &amp; heat experiments</li>
+                    <li>Step-by-step simulations</li>
+                    <li>Quizzes and clear summaries</li>
+                  </ul>
+                  <ul class="chip-row">
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                    <li>Cloudflare Workers</li>
+                  </ul>
+                  <div class="project-card__meta">
+                    <a
+                      class="project-card__link"
+                      href="https://physics-lab-heat-mech.hsen-mohamed85.workers.dev/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Open Physics Lab live site in a new tab"
+                    >
+                      <span>Open live site</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 17L17 7" />
+                        <path d="M7 7h10v10" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+
+              </div>
             </div>
           </article>
 
           <!-- Project 2: Golden Exams -->
-          <article class="glass-card project-card reveal-item" style="--item-delay: 0.18s">
-            <div class="project-card__top">
-              <span class="project-card__index">02</span>
-              <span class="project-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="4" width="18" height="16" rx="2.5" />
-                  <path d="M8 9h8" />
-                  <path d="M8 13h5" />
-                  <path d="M15 15.5l1.3 1.3 2.7-2.8" />
-                </svg>
-              </span>
-            </div>
+          <article class="flip reveal-item" style="--item-delay: 0.18s" tabindex="0" role="group" aria-label="Golden Exams project card. Press Enter to flip for what is inside.">
+            <div class="float" style="--float-dur: 8.5s; --float-delay: -4.2s; --float-y: -7px">
+              <div class="flip__inner">
 
-            <h3 class="project-card__title">Golden Exams</h3>
-            <p class="project-card__desc">
-              A single unified platform that gathers online subject exams behind one front door — with a dedicated card per subject, chapters, midterms, finals, timers, instant scoring, and explained answers.
-            </p>
+                <!-- Front: the original card content -->
+                <div class="flip__face flip__face--front glass-card project-card">
+                  <div class="project-card__top">
+                    <div class="project-card__lead">
+                      <span class="project-card__index">02</span>
+                      <span class="flip-cue" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M3 12a9 9 0 0 1 15.5-6.2" />
+                          <path d="M21 3v6h-6" />
+                          <path d="M21 12a9 9 0 0 1-15.5 6.2" />
+                          <path d="M3 21v-6h6" />
+                        </svg>
+                        <span>Flip</span>
+                      </span>
+                    </div>
+                    <span class="project-card__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="3" y="4" width="18" height="16" rx="2.5" />
+                          <path d="M8 9h8" />
+                          <path d="M8 13h5" />
+                          <path d="M15 15.5l1.3 1.3 2.7-2.8" />
+                        </svg>
+                      </span>
+                  </div>
 
-            <div class="project-card__meta">
-              <p class="project-card__stack">HTML · CSS · JavaScript</p>
-              <span class="project-card__status">Status: in development</span>
+                  <h3 class="project-card__title">Golden Exams</h3>
+                  <p class="project-card__desc">
+                    A single unified platform that gathers online subject exams behind one front door — with a dedicated card per subject, chapters, midterms, finals, timers, instant scoring, and explained answers.
+                  </p>
+
+                  <div class="project-card__meta">
+                    <p class="project-card__stack">HTML · CSS · JavaScript</p>
+                    <span class="project-card__status">Status: in development</span>
+                  </div>
+                </div>
+
+                <!-- Back: what is inside + stack + action -->
+                <div class="flip__face flip__face--back glass-card project-card project-card--back" aria-hidden="true">
+                  <span class="project-card__ghost" aria-hidden="true">02</span>
+                  <h4 class="project-card__title">Golden Exams</h4>
+                  <p class="back-label">What's inside</p>
+                  <ul class="fact-list">
+                    <li>A dedicated card per subject</li>
+                    <li>Chapters, midterms, finals</li>
+                    <li>Timers, instant scoring, explained answers</li>
+                  </ul>
+                  <ul class="chip-row">
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                  </ul>
+                  <div class="project-card__meta">
+                    <span class="project-card__status">Status: in development</span>
+                  </div>
+                </div>
+
+              </div>
             </div>
           </article>
         </div>
@@ -1288,68 +1782,96 @@
         </div>
 
         <div class="skills-row" role="list" aria-label="Technical skills and platforms">
-          <span class="skill-pill reveal-item" style="--item-delay: 0.04s" role="listitem">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="16 18 22 12 16 6" />
-              <polyline points="8 6 2 12 8 18" />
-            </svg>
-            <span>C++</span>
+          <span class="skill-cell reveal-item" style="--item-delay: 0.04s" role="listitem">
+            <span class="float" style="--float-dur: 7.5s; --float-delay: -0.6s; --float-y: -4px">
+              <span class="skill-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+              <span>C++</span>
+              </span>
+            </span>
           </span>
 
-          <span class="skill-pill reveal-item" style="--item-delay: 0.09s" role="listitem">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="10" width="4" height="10" rx="1" />
-              <rect x="10" y="4" width="4" height="16" rx="1" />
-              <rect x="17" y="13" width="4" height="7" rx="1" />
-            </svg>
-            <span>Codeforces</span>
+          <span class="skill-cell reveal-item" style="--item-delay: 0.09s" role="listitem">
+            <span class="float" style="--float-dur: 8.5s; --float-delay: -2.4s; --float-y: -4px">
+              <span class="skill-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="10" width="4" height="10" rx="1" />
+                <rect x="10" y="4" width="4" height="16" rx="1" />
+                <rect x="17" y="13" width="4" height="7" rx="1" />
+              </svg>
+              <span>Codeforces</span>
+              </span>
+            </span>
           </span>
 
-          <span class="skill-pill reveal-item" style="--item-delay: 0.14s" role="listitem">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
-            </svg>
-            <span>CS50</span>
+          <span class="skill-cell reveal-item" style="--item-delay: 0.14s" role="listitem">
+            <span class="float" style="--float-dur: 7s; --float-delay: -1.2s; --float-y: -4px">
+              <span class="skill-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+              </svg>
+              <span>CS50</span>
+              </span>
+            </span>
           </span>
 
-          <span class="skill-pill reveal-item" style="--item-delay: 0.19s" role="listitem">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10" />
-              <path d="M2 12h20" />
-              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" />
-            </svg>
-            <span>HTML / CSS / JavaScript</span>
+          <span class="skill-cell reveal-item" style="--item-delay: 0.19s" role="listitem">
+            <span class="float" style="--float-dur: 9s; --float-delay: -3.6s; --float-y: -4px">
+              <span class="skill-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M2 12h20" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" />
+              </svg>
+              <span>HTML / CSS / JavaScript</span>
+              </span>
+            </span>
           </span>
 
-          <span class="skill-pill reveal-item" style="--item-delay: 0.24s" role="listitem">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="2" />
-              <path d="M3 9h18" />
-              <path d="M9 21V9" />
-            </svg>
-            <span>Interactive UI</span>
+          <span class="skill-cell reveal-item" style="--item-delay: 0.24s" role="listitem">
+            <span class="float" style="--float-dur: 8s; --float-delay: -0.2s; --float-y: -4px">
+              <span class="skill-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M3 9h18" />
+                <path d="M9 21V9" />
+              </svg>
+              <span>Interactive UI</span>
+              </span>
+            </span>
           </span>
 
-          <span class="skill-pill reveal-item" style="--item-delay: 0.29s" role="listitem">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 2v4" />
-              <path d="m16.2 7.8 2.9-2.9" />
-              <path d="M18 12h4" />
-              <path d="m16.2 16.2 2.9 2.9" />
-              <path d="M12 18v4" />
-              <path d="m4.9 19.1 2.9-2.9" />
-              <path d="M2 12h4" />
-              <path d="m4.9 4.9 2.9 2.9" />
-            </svg>
-            <span>Problem Solving</span>
+          <span class="skill-cell reveal-item" style="--item-delay: 0.29s" role="listitem">
+            <span class="float" style="--float-dur: 7.8s; --float-delay: -2.9s; --float-y: -4px">
+              <span class="skill-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2v4" />
+                <path d="m16.2 7.8 2.9-2.9" />
+                <path d="M18 12h4" />
+                <path d="m16.2 16.2 2.9 2.9" />
+                <path d="M12 18v4" />
+                <path d="m4.9 19.1 2.9-2.9" />
+                <path d="M2 12h4" />
+                <path d="m4.9 4.9 2.9 2.9" />
+              </svg>
+              <span>Problem Solving</span>
+              </span>
+            </span>
           </span>
 
-          <span class="skill-pill reveal-item" style="--item-delay: 0.34s" role="listitem">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
-            </svg>
-            <span>Cloudflare Workers</span>
+          <span class="skill-cell reveal-item" style="--item-delay: 0.34s" role="listitem">
+            <span class="float" style="--float-dur: 8.8s; --float-delay: -4.4s; --float-y: -4px">
+              <span class="skill-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+              </svg>
+              <span>Cloudflare Workers</span>
+              </span>
+            </span>
           </span>
         </div>
       </div>
@@ -1499,7 +2021,45 @@
       }
 
       /* -----------------------------------------------------------------------
-         4. Global Smooth Cursor Glow + Hero Web Parallax (Sleeps when idle!)
+         4. 3D Flip Cards - hover on mouse, tap on touch, Enter/Space on keyboard
+         ----------------------------------------------------------------------- */
+      var flipCards = document.querySelectorAll(".flip");
+
+      flipCards.forEach(function (card) {
+        var mouseInside = false;
+
+        function setFlipped(state) {
+          card.classList.toggle("is-flipped", state);
+        }
+
+        card.addEventListener("pointerenter", function (e) {
+          if (e.pointerType !== "mouse") return;
+          mouseInside = true;
+          setFlipped(true);
+        });
+
+        card.addEventListener("pointerleave", function (e) {
+          if (e.pointerType !== "mouse") return;
+          mouseInside = false;
+          setFlipped(false);
+        });
+
+        card.addEventListener("click", function (e) {
+          if (mouseInside) return;
+          if (e.target.closest && e.target.closest("a")) return;
+          setFlipped(!card.classList.contains("is-flipped"));
+        });
+
+        card.addEventListener("keydown", function (e) {
+          if (e.target !== card) return;
+          if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return;
+          e.preventDefault();
+          setFlipped(!card.classList.contains("is-flipped"));
+        });
+      });
+
+      /* -----------------------------------------------------------------------
+         5. Global Smooth Cursor Glow + Hero Web Parallax (Sleeps when idle!)
          Single transform-only loop = 0% CPU when mouse stops, ultra silky.
          ----------------------------------------------------------------------- */
       if (!prefersReducedMotion && hasFinePointer) {
