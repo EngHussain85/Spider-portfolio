@@ -2,6 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <script>
+    (function () {
+      var host = location.hostname || "";
+      if (host.slice(-9) === "github.io") {
+        location.replace("https://hussain-spider-portfolio.pages.dev" + location.pathname + location.hash);
+      }
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Eng. Hussain Spider (@EngHussain85) — first-year Computer Science student at Assiut University. Interactive study tools and clean, fast web interfaces." />
   <title>Eng. Hussain Spider — Computer Science Student</title>
@@ -1168,13 +1176,17 @@
 
     /* Gentle float wrapper (transform only, never on a hover-transformed node) */
     .float {
-      animation: floatY var(--float-dur, 7s) ease-in-out var(--float-delay, 0s) infinite alternate;
+      animation: floatDrift var(--float-dur, 6.5s) ease-in-out var(--float-delay, 0s) infinite alternate;
       will-change: transform;
     }
 
-    @keyframes floatY {
-      from { transform: translate3d(0, 0, 0); }
-      to { transform: translate3d(0, var(--float-y, -9px), 0); }
+    @keyframes floatDrift {
+      from {
+        transform: translate3d(0, calc(-1 * var(--float-a, 8px)), 0) rotate(calc(-1 * var(--float-r, 0.6deg)));
+      }
+      to {
+        transform: translate3d(0, var(--float-a, 8px), 0) rotate(var(--float-r, 0.6deg));
+      }
     }
 
     /* One-time light sheen across a glass panel when it reveals */
@@ -1322,65 +1334,11 @@
        Depth: slight tilt, per-card Z, and light scroll parallax
        ========================================================================= */
     .flip {
-      --z: 0px;
-      --tilt: 0deg;
       cursor: pointer;
     }
 
-    .flip__inner {
-      transform: translateZ(var(--z)) rotateX(var(--tilt));
-    }
-
     .flip.is-flipped .flip__inner {
-      transform: translateZ(var(--z)) rotateY(180deg) rotateX(var(--tilt));
-    }
-
-    .highlights-grid {
-      perspective: 1200px;
-    }
-
-    .highlights-grid .float {
-      transform-style: preserve-3d;
-    }
-
-    .highlight-card {
-      transform: rotateX(1.6deg);
-    }
-
-    .highlight-card:hover {
-      transform: rotateX(1.6deg) translate3d(0, -3px, 0);
-    }
-
-    .about-layout {
-      perspective: 1500px;
-    }
-
-    .reveal-item {
-      transform: translate3d(0, 16px, 0) rotateY(var(--tilt-y, 0deg));
-    }
-
-    .reveal.is-visible .reveal-item {
-      transform: translate3d(0, 0, 0) rotateY(var(--tilt-y, 0deg));
-    }
-
-    .skill-cell {
-      perspective: 900px;
-    }
-
-    .skill-pill {
-      transform: translateZ(var(--z, 0px));
-    }
-
-    .skill-pill:hover {
-      transform: translateZ(var(--z, 0px)) translate3d(0, -2px, 0);
-    }
-
-    .skills-row > .skill-cell:nth-child(2n) .skill-pill {
-      --z: 9px;
-    }
-
-    .skills-row > .skill-cell:nth-child(3n) .skill-pill {
-      --z: 5px;
+      transform: rotateY(180deg);
     }
 
     /* =========================================================================
@@ -1468,21 +1426,14 @@
     }
   </style>
 
-  <!-- Cloudflare Web Analytics: each hostname loads its own beacon, exactly once -->
+  <!-- Cloudflare Web Analytics: pages.dev only (github.io redirects here) -->
   <script>
     (function () {
-      var tokens = {
-        "pages.dev": "42d4ffd1611545de945ed19edefa4893",
-        "github.io": "aa6845992e5f4756a04f35a837c54cb4"
-      };
-      var host = location.hostname || "";
-      var key = host.indexOf("pages.dev") !== -1 ? "pages.dev" : "github.io";
-      var token = tokens[key];
-      if (!token || token.indexOf("__") === 0) return;
+      if ((location.hostname || "").indexOf("pages.dev") === -1) return;
       var beacon = document.createElement("script");
       beacon.type = "module";
       beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
-      beacon.setAttribute("data-cf-beacon", '{"token": "' + token + '"}');
+      beacon.setAttribute("data-cf-beacon", '{"token": "42d4ffd1611545de945ed19edefa4893"}');
       document.head.appendChild(beacon);
     })();
   </script>
@@ -1648,7 +1599,7 @@
         </div>
 
         <div class="about-layout">
-          <div class="glass-card reveal-item" style="--item-delay: 0.05s; --tilt-y: -1.2deg" data-depth="12">
+          <div class="glass-card reveal-item" style="--item-delay: 0.05s" data-depth="12">
             <p class="about-text reveal-item" style="--item-delay: 0.1s">
               I'm a first-year Computer Science student at the Faculty of Computers and Information, Assiut University, Egypt (<span class="key-num">2026/2027</span>).
             </p>
@@ -1662,7 +1613,7 @@
 
           <div class="highlights-grid" aria-label="Quick highlights">
             <div class="reveal-item" style="--item-delay: 0.14s" data-depth="16">
-              <div class="float" style="--float-dur: 8s; --float-delay: -1.1s; --float-y: -8px">
+              <div class="float" style="--float-dur: 5.5s; --float-delay: -1.2s; --float-a: 8px; --float-r: 0.7deg">
                 <div class="glass-card highlight-card">
                         <span class="highlight-card__value">Year Leader</span>
                         <span class="highlight-card__label">Leading the entire CS batch at Assiut University</span>
@@ -1670,7 +1621,7 @@
               </div>
             </div>
             <div class="reveal-item" style="--item-delay: 0.24s" data-depth="26">
-              <div class="float" style="--float-dur: 9s; --float-delay: -3.4s; --float-y: -8px">
+              <div class="float" style="--float-dur: 6.8s; --float-delay: -2.7s; --float-a: 7px; --float-r: -0.5deg">
                 <div class="glass-card highlight-card">
                         <span class="highlight-card__value">C++ &amp; Web</span>
                         <span class="highlight-card__label">Problem-solving logic paired with sharp UI craft</span>
@@ -1693,8 +1644,8 @@
 
         <div class="projects-grid">
           <!-- Project 1: Physics Lab -->
-          <article class="flip reveal-item" style="--item-delay: 0.08s; --z: 0px; --tilt: 1.4deg" data-depth="18" tabindex="0" role="group" aria-label="Physics Lab project card. Press Enter to flip for what is inside.">
-            <div class="float" style="--float-dur: 7.5s; --float-delay: -1.4s; --float-y: -7px">
+          <article class="flip reveal-item" style="--item-delay: 0.08s" data-depth="18" tabindex="0" role="group" aria-label="Physics Lab project card. Press Enter to flip for what is inside.">
+            <div class="float" style="--float-dur: 6s; --float-delay: -0.6s; --float-a: 8px; --float-r: 0.5deg">
               <div class="flip__inner">
 
                 <!-- Front: the original card content -->
@@ -1794,8 +1745,8 @@
           </article>
 
           <!-- Project 2: Golden Exams -->
-          <article class="flip reveal-item" style="--item-delay: 0.18s; --z: 26px; --tilt: -1.1deg" data-depth="10" tabindex="0" role="group" aria-label="Golden Exams project card. Press Enter to flip for what is inside.">
-            <div class="float" style="--float-dur: 8.5s; --float-delay: -4.2s; --float-y: -7px">
+          <article class="flip reveal-item" style="--item-delay: 0.18s" data-depth="10" tabindex="0" role="group" aria-label="Golden Exams project card. Press Enter to flip for what is inside.">
+            <div class="float" style="--float-dur: 7.5s; --float-delay: -3.1s; --float-a: 7px; --float-r: -0.6deg">
               <div class="flip__inner">
 
                 <!-- Front: the original card content -->
@@ -1885,7 +1836,7 @@
 
         <div class="skills-row" role="list" aria-label="Technical skills and platforms" data-depth="8">
           <span class="skill-cell reveal-item" style="--item-delay: 0.04s" role="listitem">
-            <span class="float" style="--float-dur: 7.5s; --float-delay: -0.6s; --float-y: -4px">
+            <span class="float" style="--float-dur: 5.2s; --float-delay: -0.4s; --float-a: 5px; --float-r: 0.45deg">
               <span class="skill-pill">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="16 18 22 12 16 6" />
@@ -1897,7 +1848,7 @@
           </span>
 
           <span class="skill-cell reveal-item" style="--item-delay: 0.09s" role="listitem">
-            <span class="float" style="--float-dur: 8.5s; --float-delay: -2.4s; --float-y: -4px">
+            <span class="float" style="--float-dur: 6.4s; --float-delay: -2.2s; --float-a: 4px; --float-r: -0.55deg">
               <span class="skill-pill">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="3" y="10" width="4" height="10" rx="1" />
@@ -1910,7 +1861,7 @@
           </span>
 
           <span class="skill-cell reveal-item" style="--item-delay: 0.14s" role="listitem">
-            <span class="float" style="--float-dur: 7s; --float-delay: -1.2s; --float-y: -4px">
+            <span class="float" style="--float-dur: 5.8s; --float-delay: -1.1s; --float-a: 5px; --float-r: 0.6deg">
               <span class="skill-pill">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
@@ -1922,7 +1873,7 @@
           </span>
 
           <span class="skill-cell reveal-item" style="--item-delay: 0.19s" role="listitem">
-            <span class="float" style="--float-dur: 9s; --float-delay: -3.6s; --float-y: -4px">
+            <span class="float" style="--float-dur: 7.2s; --float-delay: -3.3s; --float-a: 4px; --float-r: -0.45deg">
               <span class="skill-pill">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="10" />
@@ -1935,7 +1886,7 @@
           </span>
 
           <span class="skill-cell reveal-item" style="--item-delay: 0.24s" role="listitem">
-            <span class="float" style="--float-dur: 8s; --float-delay: -0.2s; --float-y: -4px">
+            <span class="float" style="--float-dur: 6.1s; --float-delay: -0.7s; --float-a: 5px; --float-r: 0.5deg">
               <span class="skill-pill">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="3" y="3" width="18" height="18" rx="2" />
@@ -1948,7 +1899,7 @@
           </span>
 
           <span class="skill-cell reveal-item" style="--item-delay: 0.29s" role="listitem">
-            <span class="float" style="--float-dur: 7.8s; --float-delay: -2.9s; --float-y: -4px">
+            <span class="float" style="--float-dur: 5.4s; --float-delay: -2.5s; --float-a: 4px; --float-r: -0.6deg">
               <span class="skill-pill">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 2v4" />
@@ -1966,7 +1917,7 @@
           </span>
 
           <span class="skill-cell reveal-item" style="--item-delay: 0.34s" role="listitem">
-            <span class="float" style="--float-dur: 8.8s; --float-delay: -4.4s; --float-y: -4px">
+            <span class="float" style="--float-dur: 6.9s; --float-delay: -4.1s; --float-a: 5px; --float-r: 0.55deg">
               <span class="skill-pill">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
