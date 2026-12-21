@@ -795,9 +795,9 @@
     }
 
     .footer__note {
+      margin-top: 5px;
       font-size: 0.72rem;
       letter-spacing: 0.1em;
-      text-transform: uppercase;
       color: var(--text-muted);
     }
 
@@ -858,19 +858,6 @@
     .footer__link:hover svg,
     .footer__link:focus-visible svg {
       color: var(--accent);
-    }
-
-    .footer__bottom {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 22px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(226, 232, 240, 0.08);
-      font-size: 0.82rem;
-      color: var(--text-muted);
     }
 
     @media (max-width: 520px) {
@@ -1899,6 +1886,7 @@
         <div class="footer__brand">
           <span class="footer__name">Hussain Spider</span>
           <span class="footer__role">Computer Science student · Assiut University, Egypt</span>
+          <span class="footer__note">SAME USERNAME EVERYWHERE · @EngHussain85</span>
         </div>
 
         <nav class="footer__links" aria-label="Contact links">
@@ -1930,10 +1918,6 @@
             <span>Telegram</span>
           </a>
         </nav>
-      </div>
-
-      <div class="footer__bottom">
-        <span class="footer__note">Same username everywhere · @EngHussain85</span>
       </div>
     </div>
   </footer>
