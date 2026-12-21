@@ -133,6 +133,7 @@
       padding: 0 24px;
     }
 
+
     /* =========================================================================
        Global GPU-Composited Cursor Glow (follows mouse smoothly everywhere)
        Uses transform: translate3d only — zero layout/repaint cost.
@@ -168,7 +169,6 @@
         display: none;
       }
     }
-
     /* Main content sits cleanly above the ambient glow layer */
     main,
     .footer {
@@ -542,13 +542,7 @@
         transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .glass-card:hover {
-      background: var(--glass-bg-hover);
-      border-color: var(--glass-border-hover);
-      transform: translate3d(0, -3px, 0);
-    }
-
-    /* =========================================================================
+        /* =========================================================================
        2. About + Highlights Strip (2 Balanced Cards)
        ========================================================================= */
     .about-layout {
@@ -621,11 +615,7 @@
       pointer-events: none;
     }
 
-    .project-card:hover::before {
-      opacity: 1;
-    }
-
-    .project-card__top {
+        .project-card__top {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -653,14 +643,7 @@
       transition: color 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, transform 0.22s ease;
     }
 
-    .project-card:hover .project-card__icon {
-      color: var(--accent);
-      border-color: var(--glass-border-hover);
-      background: var(--accent-soft);
-      transform: scale(1.06);
-    }
-
-    .project-card__icon svg {
+        .project-card__icon svg {
       width: 21px;
       height: 21px;
     }
@@ -674,11 +657,7 @@
       transition: color 0.22s ease;
     }
 
-    .project-card:hover .project-card__title {
-      color: var(--accent);
-    }
-
-    .project-card__desc {
+        .project-card__desc {
       color: var(--text-secondary);
       font-size: 1rem;
       line-height: 1.72;
@@ -783,18 +762,7 @@
       transition: color 0.2s ease;
     }
 
-    .skill-pill:hover {
-      border-color: var(--glass-border-hover);
-      color: var(--accent);
-      background: var(--glass-bg-hover);
-      transform: translate3d(0, -2px, 0);
-    }
-
-    .skill-pill:hover svg {
-      color: var(--accent);
-    }
-
-    /* =========================================================================
+        /* =========================================================================
        5. Footer
        ========================================================================= */
     .footer {
@@ -1176,16 +1144,16 @@
 
     /* Gentle float wrapper (transform only, never on a hover-transformed node) */
     .float {
-      animation: floatDrift var(--float-dur, 6.5s) ease-in-out var(--float-delay, 0s) infinite alternate;
+      animation: floatDrift var(--float-dur, 8.6s) ease-in-out var(--float-delay, 0s) infinite alternate;
       will-change: transform;
     }
 
     @keyframes floatDrift {
       from {
-        transform: translate3d(0, calc(-1 * var(--float-a, 8px)), 0) rotate(calc(-1 * var(--float-r, 0.6deg)));
+        transform: translate3d(0, calc(-1 * var(--float-a, 18px)), 0) rotate(calc(-1 * var(--float-r, 1.1deg)));
       }
       to {
-        transform: translate3d(0, var(--float-a, 8px), 0) rotate(var(--float-r, 0.6deg));
+        transform: translate3d(0, var(--float-a, 18px), 0) rotate(var(--float-r, 1.1deg));
       }
     }
 
@@ -1255,11 +1223,6 @@
       transform: rotateY(180deg);
     }
 
-    /* Faces keep the glass look but drop the generic hover lift */
-    .flip .project-card:hover {
-      transform: none;
-    }
-
     .flip-cue {
       display: inline-flex;
       align-items: center;
@@ -1278,12 +1241,7 @@
       height: 13px;
     }
 
-    .flip:hover .flip-cue {
-      opacity: 1;
-      color: var(--accent);
-    }
-
-    .project-card--back {
+        .project-card--back {
       gap: 18px;
     }
 
@@ -1462,6 +1420,7 @@
     <span class="bg-aurora__two"></span>
   </div>
 
+
   <!-- Single global GPU-accelerated glowing cursor aura across the entire page -->
   <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
 
@@ -1599,7 +1558,8 @@
         </div>
 
         <div class="about-layout">
-          <div class="glass-card reveal-item" style="--item-delay: 0.05s" data-depth="12">
+          <div class="float" style="--float-dur: 8.8s; --float-delay: -2.1s; --float-a: 18px; --float-r: 1.1deg">
+            <div class="glass-card reveal-item" style="--item-delay: 0.05s" data-depth="12">
             <p class="about-text reveal-item" style="--item-delay: 0.1s">
               I'm a first-year Computer Science student at the Faculty of Computers and Information, Assiut University, Egypt (<span class="key-num">2026/2027</span>).
             </p>
@@ -1609,11 +1569,12 @@
             <p class="about-text reveal-item" style="--item-delay: 0.24s">
               Driven by C++, algorithmic problem-solving, and CS50 foundations, I focus on crafting clean, dependable interfaces built for real-world use.
             </p>
+            </div>
           </div>
 
           <div class="highlights-grid" aria-label="Quick highlights">
             <div class="reveal-item" style="--item-delay: 0.14s" data-depth="16">
-              <div class="float" style="--float-dur: 5.5s; --float-delay: -1.2s; --float-a: 8px; --float-r: 0.7deg">
+              <div class="float" style="--float-dur: 8.4s; --float-delay: -1.2s; --float-a: 17px; --float-r: 1.2deg">
                 <div class="glass-card highlight-card">
                         <span class="highlight-card__value">Year Leader</span>
                         <span class="highlight-card__label">Leading the entire CS batch at Assiut University</span>
@@ -1621,7 +1582,7 @@
               </div>
             </div>
             <div class="reveal-item" style="--item-delay: 0.24s" data-depth="26">
-              <div class="float" style="--float-dur: 6.8s; --float-delay: -2.7s; --float-a: 7px; --float-r: -0.5deg">
+              <div class="float" style="--float-dur: 9.6s; --float-delay: -3.4s; --float-a: 20px; --float-r: -1.1deg">
                 <div class="glass-card highlight-card">
                         <span class="highlight-card__value">C++ &amp; Web</span>
                         <span class="highlight-card__label">Problem-solving logic paired with sharp UI craft</span>
@@ -1645,7 +1606,7 @@
         <div class="projects-grid">
           <!-- Project 1: Physics Lab -->
           <article class="flip reveal-item" style="--item-delay: 0.08s" data-depth="18" tabindex="0" role="group" aria-label="Physics Lab project card. Press Enter to flip for what is inside.">
-            <div class="float" style="--float-dur: 6s; --float-delay: -0.6s; --float-a: 8px; --float-r: 0.5deg">
+            <div class="float" style="--float-dur: 7.6s; --float-delay: -0.6s; --float-a: 16px; --float-r: 1.35deg">
               <div class="flip__inner">
 
                 <!-- Front: the original card content -->
@@ -1746,7 +1707,7 @@
 
           <!-- Project 2: Golden Exams -->
           <article class="flip reveal-item" style="--item-delay: 0.18s" data-depth="10" tabindex="0" role="group" aria-label="Golden Exams project card. Press Enter to flip for what is inside.">
-            <div class="float" style="--float-dur: 7.5s; --float-delay: -3.1s; --float-a: 7px; --float-r: -0.6deg">
+            <div class="float" style="--float-dur: 9.1s; --float-delay: -4.2s; --float-a: 22px; --float-r: -1.45deg">
               <div class="flip__inner">
 
                 <!-- Front: the original card content -->
@@ -1836,7 +1797,7 @@
 
         <div class="skills-row" role="list" aria-label="Technical skills and platforms" data-depth="8">
           <span class="skill-cell reveal-item" style="--item-delay: 0.04s" role="listitem">
-            <span class="float" style="--float-dur: 5.2s; --float-delay: -0.4s; --float-a: 5px; --float-r: 0.45deg">
+            <span class="float" style="--float-dur: 7.2s; --float-delay: -0.4s; --float-a: 16px; --float-r: 1.05deg">
               <span class="skill-pill">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="16 18 22 12 16 6" />
@@ -1848,7 +1809,7 @@
           </span>
 
           <span class="skill-cell reveal-item" style="--item-delay: 0.09s" role="listitem">
-            <span class="float" style="--float-dur: 6.4s; --float-delay: -2.2s; --float-a: 4px; --float-r: -0.55deg">
+            <span class="float" style="--float-dur: 8.7s; --float-delay: -2.2s; --float-a: 18px; --float-r: -1.25deg">
               <span class="skill-pill">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="3" y="10" width="4" height="10" rx="1" />
@@ -1861,7 +1822,7 @@
           </span>
 
           <span class="skill-cell reveal-item" style="--item-delay: 0.14s" role="listitem">
-            <span class="float" style="--float-dur: 5.8s; --float-delay: -1.1s; --float-a: 5px; --float-r: 0.6deg">
+            <span class="float" style="--float-dur: 7.9s; --float-delay: -1.1s; --float-a: 17px; --float-r: 1.15deg">
               <span class="skill-pill">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
@@ -1873,7 +1834,7 @@
           </span>
 
           <span class="skill-cell reveal-item" style="--item-delay: 0.19s" role="listitem">
-            <span class="float" style="--float-dur: 7.2s; --float-delay: -3.3s; --float-a: 4px; --float-r: -0.45deg">
+            <span class="float" style="--float-dur: 9.4s; --float-delay: -3.3s; --float-a: 21px; --float-r: -1.4deg">
               <span class="skill-pill">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="10" />
@@ -1886,7 +1847,7 @@
           </span>
 
           <span class="skill-cell reveal-item" style="--item-delay: 0.24s" role="listitem">
-            <span class="float" style="--float-dur: 6.1s; --float-delay: -0.7s; --float-a: 5px; --float-r: 0.5deg">
+            <span class="float" style="--float-dur: 8.1s; --float-delay: -0.7s; --float-a: 16px; --float-r: 1.0deg">
               <span class="skill-pill">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="3" y="3" width="18" height="18" rx="2" />
@@ -1899,7 +1860,7 @@
           </span>
 
           <span class="skill-cell reveal-item" style="--item-delay: 0.29s" role="listitem">
-            <span class="float" style="--float-dur: 5.4s; --float-delay: -2.5s; --float-a: 4px; --float-r: -0.6deg">
+            <span class="float" style="--float-dur: 7.4s; --float-delay: -2.5s; --float-a: 19px; --float-r: -1.3deg">
               <span class="skill-pill">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 2v4" />
@@ -1917,7 +1878,7 @@
           </span>
 
           <span class="skill-cell reveal-item" style="--item-delay: 0.34s" role="listitem">
-            <span class="float" style="--float-dur: 6.9s; --float-delay: -4.1s; --float-a: 5px; --float-r: 0.55deg">
+            <span class="float" style="--float-dur: 9.9s; --float-delay: -4.1s; --float-a: 22px; --float-r: 1.5deg">
               <span class="skill-pill">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
@@ -1972,7 +1933,7 @@
       </div>
 
       <div class="footer__bottom">
-        <span>© <span id="year">2026</span> Eng. Hussain Spider</span>
+        <span>Hussain Spider</span>
         <span class="footer__note">Same username everywhere · @EngHussain85</span>
       </div>
     </div>
@@ -1981,11 +1942,6 @@
   <script>
     (function () {
       "use strict";
-
-      var yearEl = document.getElementById("year");
-      if (yearEl) {
-        yearEl.textContent = String(new Date().getFullYear());
-      }
 
       var prefersReducedMotion = window.matchMedia &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -2095,6 +2051,7 @@
           setFlipped(!card.classList.contains("is-flipped"));
         });
       });
+
 
       /* -----------------------------------------------------------------------
          5. Global Smooth Cursor Glow + Hero Web Parallax (Sleeps when idle!)
