@@ -1,6 +1,6 @@
-# Eng. Hussain Spider — Portfolio
+# Hussain Spider — Portfolio
 
-Personal portfolio site of **Eng. Hussain Spider** (@EngHussain85): who I am, what I build, and the work behind it.
+Personal portfolio site of **Hussain Spider** (@EngHussain85): who I am, what I build, and the work behind it.
 
 **Live:** https://hussain-spider-portfolio.pages.dev
 
