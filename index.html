@@ -697,9 +697,9 @@ building sharp and interactive websites that students actually use." />
     }
 
     .project-card__thumb--back {
-      margin: 0 0 16px;
+      margin: 0 0 10px;
       aspect-ratio: auto;
-      height: 160px;
+      height: 104px;
     }
 
     .flip__face--front.project-card {
@@ -710,9 +710,39 @@ building sharp and interactive websites that students actually use." />
       margin-top: 0;
     }
 
+    .flip__face--front .project-card__desc {
+      flex: 0 0 auto;
+    }
+
+    .project-card--back {
+      gap: 10px;
+    }
+
+    .project-card--back .project-card__title {
+      margin-bottom: 4px;
+    }
+
+    .project-card--back .fact-list {
+      gap: 4px;
+    }
+
+    .project-card--back .fact-list li {
+      font-size: 0.88rem;
+      line-height: 1.4;
+    }
+
+    .project-card--back .chip-row li {
+      font-size: 0.72rem;
+      padding: 4px 10px;
+    }
+
+    .project-card--back .project-card__meta {
+      padding-top: 12px;
+    }
+
     @media (max-width: 640px) {
       .project-card__thumb--back {
-        height: 150px;
+        height: 96px;
       }
     }
 
