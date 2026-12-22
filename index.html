@@ -1483,6 +1483,55 @@
       box-shadow: 0 0 8px rgba(251, 191, 36, 0.55);
     }
 
+    /* Student training block + CV download */
+    .training-panel {
+      display: grid;
+      gap: 12px;
+      max-width: 760px;
+      padding: 28px 30px;
+      border-radius: var(--radius-card);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-left: 3px solid var(--accent);
+    }
+    .training__lead {
+      margin: 0;
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+    .training__body {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+    .training__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      width: fit-content;
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      text-decoration: none;
+      transition: color 0.3s, border-color 0.3s, background 0.3s, transform 0.3s;
+    }
+    .training__cta svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .training__cta:hover,
+    .training__cta:focus-visible {
+      color: var(--accent);
+      border-color: var(--glass-border-hover);
+      background: var(--accent-soft);
+      transform: translate3d(0, -2px, 0);
+    }
+    @media (max-width: 640px) {
+      .training-panel { padding: 22px 20px; }
+    }
   </style>
 
   <!-- Cloudflare Web Analytics: pages.dev only (github.io redirects here) -->
@@ -2072,6 +2121,28 @@
       </div>
     </section>
 
+    <!-- 5. Training -->
+    <section id="training" class="section reveal" aria-labelledby="training-heading">
+      <div class="container">
+        <div class="section__header" data-depth="6">
+          <span class="section__num">04</span>
+          <h2 id="training-heading" class="section__title">Training</h2>
+          <span class="section__line" aria-hidden="true"></span>
+        </div>
+
+        <div class="training-panel" data-depth="8">
+          <p class="training__lead">Available for training and help during vacation periods</p>
+          <p class="training__body">I help students use AI as a working tool: how to ask better questions, check the answers, and build real websites with it instead of copying from it.</p>
+          <p class="training__body">Bring an idea, and we'll take it from a blank page to a project that runs live.</p>
+          <a class="training__cta" href="https://t.me/EngHussain85" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M21.7 3.3 2.9 10.6c-1.1.4-1.1 1.1-.2 1.4l4.8 1.5 1.8 5.6c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.4c.3-1.2-.4-1.8-1.2-1.5ZM9.6 14.1l9-5.7c.4-.3.8-.1.5.2l-7.6 6.9-.3 3-1.6-4.4Z" />
+            </svg>
+            <span>Message me on Telegram</span>
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- 5. Footer -->
