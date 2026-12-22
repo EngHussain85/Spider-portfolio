@@ -1532,6 +1532,30 @@
     @media (max-width: 640px) {
       .training-panel { padding: 22px 20px; }
     }
+    /* ===== CV modal ===== */
+    body.cv-open { overflow: hidden; }
+    .cv-modal { position: fixed; inset: 0; z-index: 220; display: flex; align-items: center; justify-content: center; padding: 24px; }
+    .cv-modal[hidden] { display: none !important; }
+    .cv-modal__backdrop { position: absolute; inset: 0; background: rgba(2, 4, 10, 0.8); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .cv-modal__card { position: relative; display: flex; flex-direction: column; width: min(880px, 100%); max-height: min(90vh, 1120px); border-radius: var(--radius-card); border: 1px solid var(--glass-border); background: var(--glass-bg-strong); box-shadow: var(--glass-shadow); overflow: hidden; animation: cvIn 0.22s ease; }
+    @keyframes cvIn { from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.99); } to { opacity: 1; transform: none; } }
+    .cv-modal__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px 12px 18px; border-bottom: 1px solid var(--glass-border); background: rgba(8, 14, 32, 0.9); }
+    .cv-modal__title { margin: 0; font-size: 0.95rem; font-weight: 600; color: var(--text-primary); letter-spacing: 0.2px; }
+    .cv-modal__actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .cv-modal__btn, .cv-modal__close { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 36px; padding: 0 14px; border-radius: var(--radius-pill); border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.04); color: var(--text-secondary); font-family: inherit; font-size: 0.82rem; font-weight: 600; text-decoration: none; cursor: pointer; transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease; }
+    .cv-modal__btn svg, .cv-modal__close svg { width: 15px; height: 15px; }
+    .cv-modal__btn:hover, .cv-modal__close:hover, .cv-modal__btn:focus-visible, .cv-modal__close:focus-visible { color: var(--accent); border-color: var(--glass-border-hover); background: var(--accent-soft); }
+    .cv-modal__close { width: 36px; padding: 0; }
+    .cv-modal__body { overflow: auto; -webkit-overflow-scrolling: touch; padding: 16px; background: rgba(4, 7, 17, 0.62); }
+    .cv-modal__body img { display: block; width: 100%; height: auto; border-radius: 10px; background: #fff; box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.9); }
+    @media (max-width: 640px) {
+      .cv-modal { padding: 0; }
+      .cv-modal__card { width: 100%; height: 100%; max-height: 100%; border-radius: 0; border: 0; }
+      .cv-modal__bar { padding: 10px 12px; padding-top: calc(10px + env(safe-area-inset-top)); }
+      .cv-modal__title { font-size: 0.86rem; }
+      .cv-modal__body { padding: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .cv-modal__card { animation: none; } }
   </style>
 
   <!-- Cloudflare Web Analytics: pages.dev only (github.io redirects here) -->
@@ -1695,18 +1719,8 @@
           <span>hsen.mohamed85@gmail.com</span>
         </a>
 
-        <a
-          class="hero-email"
-          href="https://drive.google.com/file/d/1bnrOm9mD5AgpQKWw_7PSkaD6hNx5Lxgx/view"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Open the CV of Hussain Spider in a new tab"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3v12" />
-            <path d="m7 10 5 5 5-5" />
-            <path d="M4 21h16" />
-          </svg>
+        <a class="hero-email" href="/cv.pdf" data-cv-open aria-label="View the CV of Hussain Spider in a popup">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>
           <span>Open CV</span>
         </a>
         </div>
@@ -2156,14 +2170,10 @@
         </div>
 
         <nav class="footer__links" aria-label="Contact links">
-          <a class="footer__link" href="https://drive.google.com/file/d/1bnrOm9mD5AgpQKWw_7PSkaD6hNx5Lxgx/view" target="_blank" rel="noopener noreferrer" aria-label="Open the CV of Hussain Spider in a new tab">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3v12" />
-            <path d="m7 10 5 5 5-5" />
-            <path d="M4 21h16" />
-          </svg>
-            <span>Open CV</span>
-          </a>
+          <a class="footer__link" href="/cv.pdf" data-cv-open aria-label="View the CV of Hussain Spider in a popup">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>
+          <span>Open CV</span>
+        </a>
 
           <a class="footer__link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hsen.mohamed85@gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email Hussain Spider on Gmail">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2429,6 +2439,57 @@
         }, { passive: true });
       }
     })();
+  </script>
+  <!-- CV modal -->
+  <div class="cv-modal" id="cvModal" hidden>
+    <div class="cv-modal__backdrop" data-cv-close></div>
+    <div class="cv-modal__card" role="dialog" aria-modal="true" aria-labelledby="cvModalTitle">
+      <div class="cv-modal__bar">
+        <h2 class="cv-modal__title" id="cvModalTitle">Hussain Spider &middot; CV</h2>
+        <div class="cv-modal__actions">
+          <a class="cv-modal__btn" href="/cv.pdf" download="Hussain-Spider-CV.pdf">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+            <span>Download PDF</span>
+          </a>
+          <button class="cv-modal__close" type="button" aria-label="Close CV" data-cv-close>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="cv-modal__body">
+        <img src="/cv-page-1.png" alt="Hussain Spider CV, page 1" width="1323" height="1871" decoding="async">
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function(){
+    var modal = document.getElementById('cvModal');
+    if (!modal) return;
+    var lastFocus = null;
+    function onKey(e){ if (e.key === 'Escape') close(); }
+    function open(e){
+      if (e) e.preventDefault();
+      lastFocus = document.activeElement;
+      modal.hidden = false;
+      document.body.classList.add('cv-open');
+      var btn = modal.querySelector('.cv-modal__close');
+      if (btn) btn.focus();
+      document.addEventListener('keydown', onKey);
+    }
+    function close(){
+      modal.hidden = true;
+      document.body.classList.remove('cv-open');
+      document.removeEventListener('keydown', onKey);
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-cv-open]'), function(el){
+      el.addEventListener('click', open);
+    });
+    Array.prototype.forEach.call(modal.querySelectorAll('[data-cv-close]'), function(el){
+      el.addEventListener('click', close);
+    });
+  })();
   </script>
 </body>
 </html>
