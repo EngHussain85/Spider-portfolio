@@ -45,6 +45,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
+  <!-- Critical frame-0 Intro guard: guarantees the Intro is the VERY FIRST pixel painted with zero flash -->
+  <style>
+    html.is-intro-active, html.is-intro-active body { overflow: hidden; }
+    .preloader { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: #040711; overflow: hidden; }
+    .preloader.is-breaking { background: transparent; }
+    .preloader.is-done { visibility: hidden; pointer-events: none; opacity: 0; }
+  </style>
   <link rel="stylesheet" href="./styles.css" />
 
   <script type="application/ld+json">
@@ -206,8 +213,8 @@
             id="portraitBaseImg"
             src="./assets/hussain-hero.png"
             alt="Hussain Mohamed (Hussain Spider)"
-            width="656"
-            height="820"
+            width="960"
+            height="1200"
             decoding="async"
             fetchpriority="high"
           />
@@ -217,8 +224,8 @@
             src="./assets/hussain-spider-xray.png"
             alt=""
             aria-hidden="true"
-            width="656"
-            height="820"
+            width="960"
+            height="1200"
             decoding="async"
           />
           <canvas class="portrait-canvas" id="portraitCanvas" aria-hidden="true"></canvas>
