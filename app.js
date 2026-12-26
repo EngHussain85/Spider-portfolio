@@ -20,27 +20,27 @@
       for (var c = 0; c < cols; c++) {
         var tile = document.createElement("span");
         tile.className = "preloader__tile";
-        // Staggered radial outward disassembly + slight organic jitter
+        // Slower, dramatic radial outward disassembly cube by cube
         var dx = c - (cols - 1) / 2;
         var dy = r - (rows - 1) / 2;
         var dist = Math.sqrt(dx * dx + dy * dy);
-        var delay = (dist * 0.055 + ((r * 7 + c * 13) % 5) * 0.025).toFixed(3);
-        var rot = ((c + r) % 2 === 0 ? 1 : -1) * (10 + ((c * 3 + r) % 14));
+        var delay = (dist * 0.11 + ((r * 7 + c * 13) % 5) * 0.055).toFixed(3);
+        var rot = ((c + r) % 2 === 0 ? 1 : -1) * (12 + ((c * 3 + r) % 16));
         tile.style.setProperty("--out-d", delay + "s");
         tile.style.setProperty("--rot", rot + "deg");
-        tile.style.setProperty("--tx", (dx * 10).toFixed(0) + "px");
-        tile.style.setProperty("--ty", (dy * 10 - 20).toFixed(0) + "px");
+        tile.style.setProperty("--tx", (dx * 14).toFixed(0) + "px");
+        tile.style.setProperty("--ty", (dy * 14 - 24).toFixed(0) + "px");
         frag.appendChild(tile);
       }
     }
     if (preloaderWall) preloaderWall.appendChild(frag);
     window.setTimeout(function () {
       preloader.classList.add("is-breaking");
-    }, 650);
+    }, 1550);
     window.setTimeout(function () {
       preloader.classList.add("is-done");
       document.body.classList.remove("is-locked");
-    }, 1550);
+    }, 3350);
   } else if (preloader) {
     preloader.classList.add("is-done");
   }
