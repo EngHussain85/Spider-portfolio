@@ -479,16 +479,21 @@
     showcase.setAttribute("data-active-idx", String(idx));
     showcase.setAttribute("data-initialized", "1");
 
-    var activeBtn = tabs[idx];
-    var targetId = activeBtn.getAttribute("data-tab-target");
+    var panes = Array.prototype.slice.call(showcase.querySelectorAll(".showcase-pane"));
     tabs.forEach(function (b, i) {
       b.classList.toggle("is-active", i === idx);
     });
-    showcase.querySelectorAll(".showcase-pane").forEach(function (p) {
-      var match = p.id === targetId;
-      p.classList.remove("is-prev");
-      if (match && goingBack) p.classList.add("is-prev");
-      p.classList.toggle("is-active", match);
+    panes.forEach(function (p, i) {
+      p.classList.remove("is-active", "is-stacked", "is-prev");
+      if (i === idx) {
+        p.classList.add("is-active");
+        p.style.removeProperty("--stack-depth");
+      } else if (i < idx) {
+        p.classList.add("is-stacked");
+        p.style.setProperty("--stack-depth", String(Math.min(3, idx - i)));
+      } else {
+        p.style.removeProperty("--stack-depth");
+      }
     });
     if (!fromScroll) {
       var track = showcase.closest("[data-scroll-tabs]");
