@@ -110,11 +110,11 @@
         }
 
         if (isLight) {
-          topoCtx.strokeStyle = isGoldLine ? "rgba(217, 119, 6, 0.16)" : "rgba(15, 23, 42, 0.075)";
-          topoCtx.lineWidth = isGoldLine ? 1.3 : 1;
+          topoCtx.strokeStyle = isGoldLine ? "rgba(217, 119, 6, 0.22)" : "rgba(15, 23, 42, 0.11)";
+          topoCtx.lineWidth = isGoldLine ? 1.45 : 1.05;
         } else {
-          topoCtx.strokeStyle = isGoldLine ? "rgba(251, 191, 36, 0.14)" : "rgba(148, 163, 184, 0.085)";
-          topoCtx.lineWidth = isGoldLine ? 1.25 : 1;
+          topoCtx.strokeStyle = isGoldLine ? "rgba(251, 191, 36, 0.2)" : "rgba(148, 163, 184, 0.13)";
+          topoCtx.lineWidth = isGoldLine ? 1.4 : 1.05;
         }
         topoCtx.stroke();
       }
