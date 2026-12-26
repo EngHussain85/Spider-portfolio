@@ -82,18 +82,17 @@
 </head>
 <body>
   <!-- =========================================================================
-       0. 3D Architectural Tile Preloader ("HS")
+       0. 3D Architectural Tile Preloader ("HS" — Disassembles Cube by Cube)
        ========================================================================= -->
   <div class="preloader" id="preloader" aria-hidden="true">
     <div class="preloader__wall" id="preloaderWall"></div>
-    <div class="preloader__monogram" aria-label="Hussain Spider">
+    <div class="preloader__monogram" id="preloaderMonogram" aria-label="Hussain Spider">
       <div class="preloader__letters">
         <span class="preloader__letter">H</span>
         <span class="preloader__letter">S</span>
       </div>
       <div class="preloader__sub">HUSSAIN SPIDER &middot; @ENGHUSSAIN85</div>
     </div>
-    <button class="preloader__skip" id="skipIntro" type="button" data-i18n="skipIntro">Skip intro</button>
   </div>
 
   <!-- Living Interactive Topographic Contour Background (Entire Site) -->
@@ -188,7 +187,10 @@
         <div class="hero-wordmark" aria-label="Hussain Spider">
           <div class="hero-wordmark__side hero-wordmark__side--left">
             <h1 class="hero-big-word" data-hover-word>Hussain</h1>
-            <span class="hero-handle-pill">@EngHussain85</span>
+            <div class="hero-identity-row">
+              <span class="hero-identity-note">Same username everywhere</span>
+              <span class="hero-handle-pill">@EngHussain85</span>
+            </div>
           </div>
           <div class="hero-wordmark__side hero-wordmark__side--right">
             <span class="hero-big-word hero-big-word--gold" data-hover-word aria-hidden="true">Spider</span>
@@ -530,14 +532,14 @@
 
             <div class="project-slab__body">
               <div class="project-slab__info">
-                <p class="project-slab__desc" data-i18n="p2Desc">
-                  Interactive web lab for the FCI Assiut practical physics exam — 8 mechanics and heat experiments with realistic instrument simulations (ruler, stopwatch, micrometer, balance), 10-question theory tests, and live error % calculations.
+                <p class="project-slab__desc">
+                  Interactive web lab for FCI Assiut's practical physics exam — 8 Mechanics &amp; Heat experiments (Simple Pendulum, Mass Spring, Air Track, Viscosity, Specific Heat, Linear Expansion, Joule's Constant, Boyle's Law) with Free &amp; Guided apparatus simulations, zoom-lens ruler, stopwatch, theoretical tests, random exam papers, progress tracking, calculator, and unit converter.
                 </p>
 
                 <ul class="project-slab__stats">
-                  <li><strong>8</strong> <span data-i18n="p2Stat1">Experiments</span></li>
-                  <li><strong>80</strong> <span data-i18n="p2Stat2">Theory Qs</span></li>
-                  <li><strong>4</strong> <span data-i18n="p2Stat3">Lab Tools</span></li>
+                  <li><strong>8</strong> <span>Lab Experiments</span></li>
+                  <li><strong>2</strong> <span>Sim Modes</span></li>
+                  <li><strong>100%</strong> <span>Interactive</span></li>
                 </ul>
 
                 <p class="project-slab__stack">HTML5 &middot; CSS3 &middot; JavaScript &middot; Cloudflare Workers &middot; Physics Engine</p>
@@ -573,9 +575,9 @@
                       </div>
                       <div class="mini-rows" id="expRows">
                         <div class="mini-row"><span>Simple Pendulum</span><span class="badge-gold">T&sup2; = (4&pi;&sup2;/g)&middot;L</span></div>
-                        <div class="mini-row"><span>Hooke's Law (Spring)</span><span class="badge-gold">F = k &middot; &Delta;x</span></div>
-                        <div class="mini-row"><span>Flywheel Inertia</span><span class="badge-ok">Stopwatch + Ruler</span></div>
-                        <div class="mini-row"><span>Young's Modulus</span><span class="badge-ok">Micrometer Sim</span></div>
+                        <div class="mini-row"><span>Mass Spring (Hooke's Law)</span><span class="badge-gold">F = k &middot; &Delta;x</span></div>
+                        <div class="mini-row"><span>Air Track</span><span class="badge-ok">Mechanics Lab</span></div>
+                        <div class="mini-row"><span>Viscosity of a Liquid</span><span class="badge-ok">Mechanics Lab</span></div>
                       </div>
                     </div>
                   </div>
@@ -820,7 +822,8 @@
       <div class="modal__bar">
         <h2 class="modal__title" id="cvModalTitle">Hussain Spider &middot; CV</h2>
         <div class="modal__actions">
-          <a class="btn btn--small btn--primary" href="./cv.pdf" download="Hussain-Spider-CV.pdf" data-i18n="btnDownloadPdf">Download PDF</a>
+          <a class="btn btn--small btn--ghost" href="./cv.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+          <a class="btn btn--small btn--primary" href="./cv.pdf" download="Hussain-Spider-CV.pdf">Download PDF</a>
           <button class="modal__close" type="button" aria-label="Close" data-modal-close>&times;</button>
         </div>
       </div>

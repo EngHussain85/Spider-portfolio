@@ -8,29 +8,39 @@
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* --------------------------------------------------------------------------
-     1. 3D Tile Wall Preloader ("HS")
+     1. 3D Tile Wall Preloader ("HS" — Cubes Disassemble One by One)
      -------------------------------------------------------------------------- */
   var preloader = document.getElementById("preloader");
   var preloaderWall = document.getElementById("preloaderWall");
-  var skipBtn = document.getElementById("skipIntro");
-
-  function finishPreloader() {
-    if (!preloader || preloader.classList.contains("is-done")) return;
-    preloader.classList.add("is-done");
-    document.body.classList.remove("is-locked");
-  }
 
   if (preloader && !prefersReduced) {
+    var cols = 12, rows = 8;
     var frag = document.createDocumentFragment();
-    for (var t = 0; t < 112; t++) {
-      var tile = document.createElement("span");
-      tile.className = "preloader__tile";
-      tile.style.setProperty("--d", ((t % 16) * 0.08 + Math.floor(t / 16) * 0.06).toFixed(2) + "s");
-      frag.appendChild(tile);
+    for (var r = 0; r < rows; r++) {
+      for (var c = 0; c < cols; c++) {
+        var tile = document.createElement("span");
+        tile.className = "preloader__tile";
+        // Staggered radial outward disassembly + slight organic jitter
+        var dx = c - (cols - 1) / 2;
+        var dy = r - (rows - 1) / 2;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        var delay = (dist * 0.055 + ((r * 7 + c * 13) % 5) * 0.025).toFixed(3);
+        var rot = ((c + r) % 2 === 0 ? 1 : -1) * (10 + ((c * 3 + r) % 14));
+        tile.style.setProperty("--out-d", delay + "s");
+        tile.style.setProperty("--rot", rot + "deg");
+        tile.style.setProperty("--tx", (dx * 10).toFixed(0) + "px");
+        tile.style.setProperty("--ty", (dy * 10 - 20).toFixed(0) + "px");
+        frag.appendChild(tile);
+      }
     }
     if (preloaderWall) preloaderWall.appendChild(frag);
-    if (skipBtn) skipBtn.addEventListener("click", finishPreloader);
-    window.setTimeout(finishPreloader, 1450);
+    window.setTimeout(function () {
+      preloader.classList.add("is-breaking");
+    }, 650);
+    window.setTimeout(function () {
+      preloader.classList.add("is-done");
+      document.body.classList.remove("is-locked");
+    }, 1550);
   } else if (preloader) {
     preloader.classList.add("is-done");
   }
@@ -477,15 +487,15 @@
   var expData = {
     mechanics: [
       { name: "Simple Pendulum", badge: "T² = (4π²/g)·L", type: "gold" },
-      { name: "Hooke's Law (Spring)", badge: "F = k · Δx", type: "gold" },
-      { name: "Flywheel Inertia", badge: "Stopwatch + Ruler", type: "ok" },
-      { name: "Young's Modulus", badge: "Micrometer Sim", type: "ok" }
+      { name: "Mass Spring (Hooke's Law)", badge: "F = k · Δx", type: "gold" },
+      { name: "Air Track", badge: "Mechanics Lab", type: "ok" },
+      { name: "Viscosity of a Liquid", badge: "Mechanics Lab", type: "ok" }
     ],
     heat: [
-      { name: "Specific Heat of Solid", badge: "Calorimeter Sim", type: "gold" },
-      { name: "Thermal Conductivity", badge: "Lee's Disc", type: "gold" },
-      { name: "Newton's Cooling Law", badge: "Temp Curve", type: "ok" },
-      { name: "Linear Expansion", badge: "Error % Engine", type: "ok" }
+      { name: "Specific Heat of a Solid", badge: "Heat Lab", type: "gold" },
+      { name: "Linear Expansion", badge: "Heat Lab", type: "gold" },
+      { name: "Joule's Constant", badge: "Heat Lab", type: "ok" },
+      { name: "Boyle's Law", badge: "P · V = const", type: "ok" }
     ]
   };
 
@@ -554,12 +564,12 @@
     },
     "physics-lab": {
       title: "Interactive Physics Lab — Case Study",
-      lead: "An interactive practical exam simulator covering 8 mechanics & heat experiments for first-year FCI Assiut students.",
+      lead: "An interactive practical & theoretical physics lab built for FCI Assiut students covering all 8 Mechanics & Heat experiments.",
       points: [
-        "8 complete practical experiments with step-by-step lab procedures, governing laws, constants, and exam tricks.",
-        "Hands-on interactive apparatus simulation: students take real readings using a virtual ruler, stopwatch, micrometer, and balance.",
-        "Automated answer sheet calculation with live percentage error (%) verification and 10-question theory tests per experiment.",
-        "Served globally from Cloudflare Workers with Arabic RTL interface, dark/light toggle, and built-in unit converter."
+        "8 complete experiments: Simple Pendulum, Mass Spring (Hooke's Law), Air Track, Viscosity, Specific Heat, Linear Expansion, Joule's Constant, and Boyle's Law.",
+        "Dual interactive simulation modes: Free Lab (open apparatus exploration) and Guided Lab (step-by-step stage walkthrough with readings & graph validation).",
+        "Realistic virtual instruments including a zoom-lens ruler, stopwatch, speed toggle, plus theoretical exams, random exam paper generator, explanation videos, and PDF guides.",
+        "Built-in progress tracker (0/8), exam map & tricks, calculator, unit converter, sound toggle, and Dark/Light themes served from Cloudflare Workers."
       ],
       live: "https://physics-lab-heat-mech.hsen-mohamed85.workers.dev/",
       code: "https://github.com/EngHussain85/physics-lab"
