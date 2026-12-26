@@ -1,0 +1,689 @@
+/* ============================================================================
+   Hussain Spider (@EngHussain85) — Interactive Portfolio Engine
+   ============================================================================ */
+(function () {
+  "use strict";
+
+  var prefersReduced = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* --------------------------------------------------------------------------
+     1. 3D Tile Wall Preloader ("HS")
+     -------------------------------------------------------------------------- */
+  var preloader = document.getElementById("preloader");
+  var preloaderWall = document.getElementById("preloaderWall");
+  var skipBtn = document.getElementById("skipIntro");
+
+  function finishPreloader() {
+    if (!preloader || preloader.classList.contains("is-done")) return;
+    preloader.classList.add("is-done");
+    document.body.classList.remove("is-locked");
+  }
+
+  if (preloader && !prefersReduced) {
+    var frag = document.createDocumentFragment();
+    for (var t = 0; t < 112; t++) {
+      var tile = document.createElement("span");
+      tile.className = "preloader__tile";
+      tile.style.setProperty("--d", ((t % 16) * 0.08 + Math.floor(t / 16) * 0.06).toFixed(2) + "s");
+      frag.appendChild(tile);
+    }
+    if (preloaderWall) preloaderWall.appendChild(frag);
+    if (skipBtn) skipBtn.addEventListener("click", finishPreloader);
+    window.setTimeout(finishPreloader, 1450);
+  } else if (preloader) {
+    preloader.classList.add("is-done");
+  }
+
+  /* --------------------------------------------------------------------------
+     2A. Living, Interactive Topographic Wave Canvas (Across the ENTIRE Site)
+     -------------------------------------------------------------------------- */
+  var topoCanvas = document.getElementById("topoCanvas");
+  var topoCtx = topoCanvas ? topoCanvas.getContext("2d") : null;
+  var globalMouse = { x: -999, y: -999, tx: -999, ty: -999, active: false };
+
+  window.addEventListener("pointermove", function (e) {
+    globalMouse.tx = e.clientX;
+    globalMouse.ty = e.clientY;
+    globalMouse.active = true;
+  }, { passive: true });
+
+  window.addEventListener("pointerleave", function () {
+    globalMouse.active = false;
+  });
+
+  if (topoCanvas && topoCtx && !prefersReduced) {
+    var topoW = 0, topoH = 0, topoDpr = 1;
+    function resizeTopo() {
+      topoDpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      topoW = window.innerWidth;
+      topoH = window.innerHeight;
+      topoCanvas.width = Math.floor(topoW * topoDpr);
+      topoCanvas.height = Math.floor(topoH * topoDpr);
+      topoCtx.setTransform(topoDpr, 0, 0, topoDpr, 0, 0);
+    }
+    resizeTopo();
+    window.addEventListener("resize", resizeTopo, { passive: true });
+
+    var topoStart = performance.now();
+    function drawTopo(now) {
+      var time = (now - topoStart) * 0.00055;
+      var scrollOff = (window.scrollY || 0) * 0.0018;
+      var isLight = document.documentElement.getAttribute("data-theme") === "light";
+
+      if (globalMouse.active) {
+        globalMouse.x += (globalMouse.tx - globalMouse.x) * 0.1;
+        globalMouse.y += (globalMouse.ty - globalMouse.y) * 0.1;
+      }
+
+      topoCtx.clearRect(0, 0, topoW, topoH);
+      var rows = 14;
+      var stepX = 36;
+
+      for (var r = 0; r < rows; r++) {
+        var normR = r / (rows - 1);
+        var baseY = normR * (topoH + 140) - 70;
+        var isGoldLine = r % 4 === 1;
+
+        topoCtx.beginPath();
+        for (var x = -stepX; x <= topoW + stepX; x += stepX) {
+          var nx = x * 0.0026;
+          var wave =
+            Math.sin(nx * 1.4 + time + r * 0.55 + scrollOff) * 28 +
+            Math.cos(nx * 2.7 - time * 0.8 + r * 0.35 - scrollOff * 0.7) * 16 +
+            Math.sin(nx * 0.8 + r * 1.1 + time * 0.4) * 12;
+
+          // Interactive cursor ripple on the living topographic waves
+          var y = baseY + wave;
+          if (globalMouse.active) {
+            var dx = x - globalMouse.x;
+            var dy = y - globalMouse.y;
+            var dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 240) {
+              var force = (1 - dist / 240);
+              y += (dy >= 0 ? 1 : -1) * force * force * 34;
+            }
+          }
+
+          if (x === -stepX) topoCtx.moveTo(x, y);
+          else topoCtx.lineTo(x, y);
+        }
+
+        if (isLight) {
+          topoCtx.strokeStyle = isGoldLine ? "rgba(217, 119, 6, 0.16)" : "rgba(15, 23, 42, 0.075)";
+          topoCtx.lineWidth = isGoldLine ? 1.3 : 1;
+        } else {
+          topoCtx.strokeStyle = isGoldLine ? "rgba(251, 191, 36, 0.14)" : "rgba(148, 163, 184, 0.085)";
+          topoCtx.lineWidth = isGoldLine ? 1.25 : 1;
+        }
+        topoCtx.stroke();
+      }
+
+      window.requestAnimationFrame(drawTopo);
+    }
+    window.requestAnimationFrame(drawTopo);
+  }
+
+  /* --------------------------------------------------------------------------
+     2B. Organic Fluid Energy Spider X-Ray Canvas (Around Cursor, No Rigid Ring)
+     -------------------------------------------------------------------------- */
+  var stage = document.getElementById("portraitStage");
+  var canvas = document.getElementById("portraitCanvas");
+  var baseImg = document.getElementById("portraitBaseImg");
+  var xrayImg = document.getElementById("portraitXrayImg");
+  var hint = document.getElementById("portraitHint");
+
+  if (stage && canvas && baseImg && xrayImg) {
+    var ctx = canvas.getContext("2d");
+    var offBase = document.createElement("canvas");
+    var offXray = document.createElement("canvas");
+    var bCtx = offBase.getContext("2d");
+    var xCtx = offXray.getContext("2d");
+
+    var cw = 0, ch = 0, dpr = 1;
+    var pointerIn = false;
+    var trail = [];
+    var MAX_TRAIL = 9;
+    var pMouse = { x: 0.5, y: 0.5 };
+    var energyLevel = 0;
+
+    function syncCanvasSize() {
+      var rect = stage.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cw = Math.round(rect.width);
+      ch = Math.round(rect.height);
+      canvas.width = Math.round(cw * dpr);
+      canvas.height = Math.round(ch * dpr);
+      offBase.width = canvas.width;
+      offBase.height = canvas.height;
+      offXray.width = canvas.width;
+      offXray.height = canvas.height;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      bCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      xCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawOrganicBlobPath(targetCtx, cx, cy, r, phase) {
+      var pts = 28;
+      targetCtx.beginPath();
+      for (var i = 0; i <= pts; i++) {
+        var ang = (i / pts) * Math.PI * 2;
+        var wobble =
+          Math.sin(ang * 3 + phase * 2.1) * (r * 0.14) +
+          Math.cos(ang * 5 - phase * 1.7) * (r * 0.09) +
+          Math.sin(ang * 7 + phase * 3.2) * (r * 0.05);
+        var rad = Math.max(4, r + wobble);
+        var px = cx + Math.cos(ang) * rad;
+        var py = cy + Math.sin(ang) * rad;
+        if (i === 0) targetCtx.moveTo(px, py);
+        else targetCtx.lineTo(px, py);
+      }
+      targetCtx.closePath();
+    }
+
+    function renderPortrait(now) {
+      var t = now * 0.0014;
+      if (!cw || !ch || !baseImg.complete || !xrayImg.complete || !baseImg.naturalWidth) {
+        window.requestAnimationFrame(renderPortrait);
+        return;
+      }
+      if (!stage.classList.contains("is-canvas-ready")) {
+        stage.classList.add("is-canvas-ready");
+      }
+
+      energyLevel += ((pointerIn ? 1 : 0) - energyLevel) * 0.14;
+
+      // Update fluid trail nodes
+      if (pointerIn) {
+        var leadX = pMouse.x * cw;
+        var leadY = pMouse.y * ch;
+        if (trail.length === 0) {
+          for (var k = 0; k < MAX_TRAIL; k++) trail.push({ x: leadX, y: leadY });
+        } else {
+          trail[0].x += (leadX - trail[0].x) * 0.34;
+          trail[0].y += (leadY - trail[0].y) * 0.34;
+          for (var j = 1; j < trail.length; j++) {
+            trail[j].x += (trail[j - 1].x - trail[j].x) * 0.36;
+            trail[j].y += (trail[j - 1].y - trail[j].y) * 0.36;
+          }
+        }
+      }
+
+      // Compute contain-fit bottom-aligned draw rect
+      var imgAspect = baseImg.naturalWidth / baseImg.naturalHeight;
+      var boxAspect = cw / ch;
+      var dw, dh, dx, dy;
+      if (imgAspect > boxAspect) {
+        dw = cw; dh = cw / imgAspect; dx = 0; dy = ch - dh;
+      } else {
+        dh = ch; dw = ch * imgAspect; dx = (cw - dw) / 2; dy = 0;
+      }
+
+      ctx.clearRect(0, 0, cw, ch);
+
+      if (energyLevel < 0.015 || trail.length === 0) {
+        ctx.drawImage(baseImg, dx, dy, dw, dh);
+        window.requestAnimationFrame(renderPortrait);
+        return;
+      }
+
+      var baseR = Math.min(118, cw * 0.24) * energyLevel;
+
+      // 1) Base portrait with organic fluid hole punched out (ZERO hoodie leakage!)
+      bCtx.clearRect(0, 0, cw, ch);
+      bCtx.globalCompositeOperation = "source-over";
+      bCtx.drawImage(baseImg, dx, dy, dw, dh);
+      bCtx.globalCompositeOperation = "destination-out";
+      for (var i = 0; i < trail.length; i++) {
+        var rNode = baseR * (1 - i * 0.085);
+        drawOrganicBlobPath(bCtx, trail[i].x, trail[i].y, rNode, t + i * 0.5);
+        bCtx.fill();
+      }
+
+      // 2) Cyber-Spider X-Ray portrait clipped to the exact same organic fluid rift
+      xCtx.clearRect(0, 0, cw, ch);
+      xCtx.globalCompositeOperation = "source-over";
+      for (var m = 0; m < trail.length; m++) {
+        var rNode2 = baseR * (1 - m * 0.085);
+        drawOrganicBlobPath(xCtx, trail[m].x, trail[m].y, rNode2, t + m * 0.5);
+        xCtx.fillStyle = "#000";
+        xCtx.fill();
+      }
+      xCtx.globalCompositeOperation = "source-in";
+      xCtx.drawImage(xrayImg, dx, dy, dw, dh);
+
+      // 3) Composite both + luminous organic golden plasma edge around the rift
+      ctx.drawImage(offBase, 0, 0, cw, ch);
+      ctx.drawImage(offXray, 0, 0, cw, ch);
+
+      ctx.save();
+      ctx.lineWidth = 2.2;
+      ctx.strokeStyle = "rgba(251, 191, 36, " + (0.85 * energyLevel).toFixed(2) + ")";
+      ctx.shadowColor = "rgba(251, 191, 36, 0.9)";
+      ctx.shadowBlur = 18;
+      drawOrganicBlobPath(ctx, trail[0].x, trail[0].y, baseR, t);
+      ctx.stroke();
+      ctx.restore();
+
+      window.requestAnimationFrame(renderPortrait);
+    }
+
+    syncCanvasSize();
+    window.addEventListener("resize", syncCanvasSize, { passive: true });
+    window.requestAnimationFrame(renderPortrait);
+
+    var setPointer = function (e) {
+      var rect = stage.getBoundingClientRect();
+      pMouse.x = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      pMouse.y = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+      pointerIn = true;
+      if (hint) hint.style.opacity = "0";
+    };
+
+    stage.addEventListener("pointerenter", setPointer);
+    stage.addEventListener("pointermove", setPointer);
+    stage.addEventListener("pointerleave", function () {
+      pointerIn = false;
+    });
+
+    // Touch tap toggle for mobile
+    stage.addEventListener("click", function (e) {
+      if (e.pointerType !== "touch") return;
+      pointerIn = !pointerIn;
+      if (pointerIn) {
+        pMouse.x = 0.5;
+        pMouse.y = 0.62;
+        if (hint) hint.style.opacity = "0";
+      }
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     3. Word-by-Word Scroll-Scrubbed About Statement
+     -------------------------------------------------------------------------- */
+  var scrubEl = document.getElementById("scrubStatement");
+  var scrubWords = [];
+  var accentKeywords = [
+    "Full-Stack", "Developer", "Assiut", "University", "cohort,", "interactive",
+    "C++", "Cloudflare", "فول", "ستاك", "أسيوط", "دفعتي", "تفاعلية"
+  ];
+
+  function splitScrubWords() {
+    if (!scrubEl) return;
+    var text = scrubEl.textContent.trim();
+    var parts = text.split(/\s+/);
+    scrubEl.innerHTML = "";
+    scrubWords = parts.map(function (word, idx) {
+      var span = document.createElement("span");
+      span.className = "scrub-word";
+      for (var k = 0; k < accentKeywords.length; k++) {
+        if (word.indexOf(accentKeywords[k]) !== -1) {
+          span.classList.add("is-accent");
+          break;
+        }
+      }
+      span.textContent = word;
+      scrubEl.appendChild(span);
+      if (idx < parts.length - 1) scrubEl.appendChild(document.createTextNode(" "));
+      return span;
+    });
+    updateScrollEffects();
+  }
+
+  /* --------------------------------------------------------------------------
+     4. Scroll Progress + Word Scrub + Giant WORK Scale + Sticky Nav Mascot
+     -------------------------------------------------------------------------- */
+  var progressBar = document.getElementById("scrollProgressBar");
+  var workWord = document.getElementById("workWord");
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-link"));
+  var navIndicator = document.getElementById("navIndicator");
+  var sections = ["about", "skills", "work", "education"].map(function (id) {
+    return document.getElementById(id);
+  });
+
+  function positionNavIndicator(activeLink) {
+    if (!navIndicator || !activeLink) return;
+    var parent = activeLink.parentElement;
+    if (!parent) return;
+    var left = activeLink.offsetLeft;
+    var width = activeLink.offsetWidth;
+    navIndicator.style.width = width + "px";
+    navIndicator.style.transform = "translate3d(" + (left - 4) + "px, 0, 0)";
+  }
+
+  function setActiveNav(sectionId) {
+    var active = null;
+    navLinks.forEach(function (link) {
+      var match = link.getAttribute("data-section") === sectionId;
+      link.classList.toggle("is-active", match);
+      if (match) active = link;
+    });
+    if (active) positionNavIndicator(active);
+  }
+
+  var scrollTick = false;
+  function updateScrollEffects() {
+    var scrollY = window.scrollY || document.documentElement.scrollTop;
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    var ratio = docH > 0 ? Math.min(1, Math.max(0, scrollY / docH)) : 0;
+    if (progressBar) progressBar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+
+    // Word-by-word scrub
+    if (scrubEl && scrubWords.length) {
+      var rect = scrubEl.getBoundingClientRect();
+      var vh = window.innerHeight || 800;
+      var progress = (vh * 0.86 - rect.top) / (vh * 0.62 + rect.height * 0.45);
+      progress = Math.max(0, Math.min(1, progress));
+      var litCount = Math.round(progress * scrubWords.length);
+      for (var i = 0; i < scrubWords.length; i++) {
+        scrubWords[i].classList.toggle("is-lit", prefersReduced || i < litCount);
+      }
+    }
+
+    // Giant WORK typographic zoom
+    if (workWord && !prefersReduced) {
+      var wRect = workWord.parentElement.getBoundingClientRect();
+      var wVh = window.innerHeight || 800;
+      var wProg = Math.max(0, Math.min(1, (wVh - wRect.top) / (wVh + wRect.height)));
+      var scale = 0.78 + wProg * 0.34;
+      workWord.style.transform = "scale(" + scale.toFixed(3) + ")";
+    }
+
+    // Active section for floating nav mascot
+    var currentId = "about";
+    for (var s = 0; s < sections.length; s++) {
+      var sec = sections[s];
+      if (sec && sec.getBoundingClientRect().top <= window.innerHeight * 0.42) {
+        currentId = sec.id;
+      }
+    }
+    setActiveNav(currentId);
+    scrollTick = false;
+  }
+
+  window.addEventListener("scroll", function () {
+    if (!scrollTick) {
+      scrollTick = true;
+      window.requestAnimationFrame(updateScrollEffects);
+    }
+  }, { passive: true });
+  window.addEventListener("resize", function () {
+    updateScrollEffects();
+    var current = document.querySelector(".nav-link.is-active");
+    if (current) positionNavIndicator(current);
+  }, { passive: true });
+
+  /* --------------------------------------------------------------------------
+     5. Interactive 3D Layered Architecture Skills
+     -------------------------------------------------------------------------- */
+  var skillGroups = Array.prototype.slice.call(document.querySelectorAll(".skill-group"));
+  var isoCards = Array.prototype.slice.call(document.querySelectorAll(".iso-card"));
+
+  function activateLayer(idx) {
+    skillGroups.forEach(function (g) {
+      g.classList.toggle("is-active", Number(g.getAttribute("data-layer")) === idx);
+    });
+    isoCards.forEach(function (c) {
+      c.classList.toggle("is-active", Number(c.getAttribute("data-layer-btn")) === idx);
+    });
+  }
+
+  skillGroups.forEach(function (group) {
+    var idx = Number(group.getAttribute("data-layer"));
+    group.addEventListener("mouseenter", function () { activateLayer(idx); });
+    group.addEventListener("click", function () { activateLayer(idx); });
+  });
+
+  isoCards.forEach(function (card) {
+    var idx = Number(card.getAttribute("data-layer-btn"));
+    card.addEventListener("click", function () {
+      activateLayer(idx);
+      if (skillGroups[idx]) {
+        skillGroups[idx].scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
+  });
+
+  if ("IntersectionObserver" in window && skillGroups.length) {
+    var layerObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          activateLayer(Number(entry.target.getAttribute("data-layer")));
+        }
+      });
+    }, { rootMargin: "-35% 0px -45% 0px", threshold: 0.1 });
+    skillGroups.forEach(function (g) { layerObs.observe(g); });
+  }
+
+  /* --------------------------------------------------------------------------
+     6. Interactive Project Showcase Tabs & Physics Lab Explorer
+     -------------------------------------------------------------------------- */
+  var tabButtons = Array.prototype.slice.call(document.querySelectorAll(".showcase-tab"));
+  tabButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var showcase = btn.closest(".project-slab__showcase");
+      if (!showcase) return;
+      var targetId = btn.getAttribute("data-tab-target");
+      showcase.querySelectorAll(".showcase-tab").forEach(function (b) {
+        b.classList.toggle("is-active", b === btn);
+      });
+      showcase.querySelectorAll(".showcase-pane").forEach(function (p) {
+        p.classList.toggle("is-active", p.id === targetId);
+      });
+    });
+  });
+
+  var expData = {
+    mechanics: [
+      { name: "Simple Pendulum", badge: "T² = (4π²/g)·L", type: "gold" },
+      { name: "Hooke's Law (Spring)", badge: "F = k · Δx", type: "gold" },
+      { name: "Flywheel Inertia", badge: "Stopwatch + Ruler", type: "ok" },
+      { name: "Young's Modulus", badge: "Micrometer Sim", type: "ok" }
+    ],
+    heat: [
+      { name: "Specific Heat of Solid", badge: "Calorimeter Sim", type: "gold" },
+      { name: "Thermal Conductivity", badge: "Lee's Disc", type: "gold" },
+      { name: "Newton's Cooling Law", badge: "Temp Curve", type: "ok" },
+      { name: "Linear Expansion", badge: "Error % Engine", type: "ok" }
+    ]
+  };
+
+  var expFilter = document.getElementById("expFilter");
+  var expRows = document.getElementById("expRows");
+  if (expFilter && expRows) {
+    expFilter.addEventListener("click", function (e) {
+      var pill = e.target.closest(".exp-pill");
+      if (!pill) return;
+      var track = pill.getAttribute("data-track");
+      expFilter.querySelectorAll(".exp-pill").forEach(function (p) {
+        p.classList.toggle("is-active", p === pill);
+      });
+      var items = expData[track] || [];
+      expRows.innerHTML = items.map(function (item) {
+        return '<div class="mini-row"><span>' + item.name +
+          '</span><span class="badge-' + item.type + '">' + item.badge + "</span></div>";
+      }).join("");
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     7. Theme Toggle (Dark / Light) + Mobile Menu
+     -------------------------------------------------------------------------- */
+  var themeToggle = document.getElementById("themeToggle");
+  if (themeToggle) {
+    themeToggle.addEventListener("click", function () {
+      var cur = document.documentElement.getAttribute("data-theme") || "dark";
+      var next = cur === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("hs-theme", next); } catch (e) {}
+    });
+  }
+
+  var mobileBtn = document.getElementById("mobileMenuBtn");
+  var mobileDrawer = document.getElementById("mobileDrawer");
+  if (mobileBtn && mobileDrawer) {
+    mobileBtn.addEventListener("click", function () {
+      var open = mobileDrawer.hidden;
+      mobileDrawer.hidden = !open;
+      mobileBtn.setAttribute("aria-expanded", String(open));
+    });
+    mobileDrawer.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () {
+        mobileDrawer.hidden = true;
+        mobileBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     8. Modals (CV Viewer + Rich Case Studies)
+     -------------------------------------------------------------------------- */
+  var caseStudies = {
+    "golden-exams": {
+      title: "Golden Exams — Case Study",
+      lead: "Built to replace scattered PDFs and Telegram links for FCI Assiut University students with a single fast, structured study platform.",
+      points: [
+        "Unified hub for FCI Assiut subjects — 5 active subjects (Electronics, Organizational Behavior, English 1, Math 1, Drawing) with 6 more on the roadmap.",
+        "Dual study engine: Real Exam Mode (45-minute countdown timer) and Instant Answer Mode with immediate lecture & page citations.",
+        "Smart question filters (All / Wrong / Unanswered / Flagged), randomized exams, local progress tracking, and an anonymous student feedback loop.",
+        "Deployed as a zero-build static platform on Cloudflare Pages for instant mobile & desktop loading across Egypt."
+      ],
+      live: "https://hussain-spider-golden-exams.pages.dev",
+      code: "https://github.com/EngHussain85/Golden-Exams"
+    },
+    "physics-lab": {
+      title: "Interactive Physics Lab — Case Study",
+      lead: "An interactive practical exam simulator covering 8 mechanics & heat experiments for first-year FCI Assiut students.",
+      points: [
+        "8 complete practical experiments with step-by-step lab procedures, governing laws, constants, and exam tricks.",
+        "Hands-on interactive apparatus simulation: students take real readings using a virtual ruler, stopwatch, micrometer, and balance.",
+        "Automated answer sheet calculation with live percentage error (%) verification and 10-question theory tests per experiment.",
+        "Served globally from Cloudflare Workers with Arabic RTL interface, dark/light toggle, and built-in unit converter."
+      ],
+      live: "https://physics-lab-heat-mech.hsen-mohamed85.workers.dev/",
+      code: "https://github.com/EngHussain85/physics-lab"
+    },
+    "spider-portfolio": {
+      title: "Spider Portfolio v2 — Engineering Notes",
+      lead: "Designed around Strict Bilateral Symmetry, Spider-Tech identity, and zero-framework performance.",
+      points: [
+        "1:1 pixel-aligned transparent studio portrait + Cyber-Spider exosuit X-ray layer revealed via GPU-accelerated radial CSS mask.",
+        "Scroll-scrubbed word-by-word typography, sticky 3D isometric architecture layers, and sticky stacking interactive project slabs.",
+        "Full Dark/Light topography themes, English/Arabic (LTR/RTL) bilingual engine, interactive CV modal, and smart Telegram/Gmail project builder."
+      ],
+      live: "https://hussain-spider-portfolio.pages.dev",
+      code: "https://github.com/EngHussain85/Spider-portfolio"
+    }
+  };
+
+  function openModal(modal) {
+    if (!modal) return;
+    modal.hidden = false;
+    document.body.classList.add("is-locked");
+  }
+
+  function closeAllModals() {
+    document.querySelectorAll(".modal").forEach(function (m) { m.hidden = true; });
+    document.body.classList.remove("is-locked");
+  }
+
+  var cvModal = document.getElementById("cvModal");
+  var caseModal = document.getElementById("caseModal");
+  var caseTitle = document.getElementById("caseModalTitle");
+  var caseBody = document.getElementById("caseModalBody");
+
+  document.querySelectorAll("[data-cv-open]").forEach(function (el) {
+    el.addEventListener("click", function (e) {
+      e.preventDefault();
+      openModal(cvModal);
+    });
+  });
+
+  document.querySelectorAll("[data-case]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      var key = el.getAttribute("data-case");
+      var data = caseStudies[key];
+      if (!data || !caseModal) return;
+      caseTitle.textContent = data.title;
+      caseBody.innerHTML =
+        '<div class="case-grid">' +
+          '<p class="case-lead">' + data.lead + "</p>" +
+          '<ul class="case-list">' +
+            data.points.map(function (pt) { return "<li>" + pt + "</li>"; }).join("") +
+          "</ul>" +
+          '<div class="case-links">' +
+            '<a class="btn btn--primary" href="' + data.live + '" target="_blank" rel="noopener noreferrer">Open live site</a>' +
+            '<a class="btn btn--ghost" href="' + data.code + '" target="_blank" rel="noopener noreferrer">See the code</a>' +
+          "</div>" +
+        "</div>";
+      openModal(caseModal);
+    });
+  });
+
+  document.querySelectorAll("[data-modal-close]").forEach(function (el) {
+    el.addEventListener("click", closeAllModals);
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeAllModals();
+  });
+
+  /* --------------------------------------------------------------------------
+     9. Interactive Contact Sentence Builder + Copy Email
+     -------------------------------------------------------------------------- */
+  var clientName = document.getElementById("clientName");
+  var projectType = document.getElementById("projectType");
+  var projectTimeline = document.getElementById("projectTimeline");
+  var projectNotes = document.getElementById("projectNotes");
+  var sendTelegramBtn = document.getElementById("sendTelegramBtn");
+  var sendEmailBtn = document.getElementById("sendEmailBtn");
+  var copyEmailBtn = document.getElementById("copyEmailBtn");
+
+  function buildMessage() {
+    var name = (clientName && clientName.value.trim()) || "there";
+    var type = projectType ? projectType.value : "a full-stack website";
+    var time = projectTimeline ? projectTimeline.value : "within a month";
+    var extra = projectNotes && projectNotes.value.trim() ? "\n\nDetails: " + projectNotes.value.trim() : "";
+    return "Hi Hussain, I'm " + name + ". I need " + type + " " + time + "." + extra;
+  }
+
+  if (sendTelegramBtn) {
+    sendTelegramBtn.addEventListener("click", function () {
+      var msg = encodeURIComponent(buildMessage());
+      window.open("https://t.me/EngHussain85?text=" + msg, "_blank", "noopener,noreferrer");
+    });
+  }
+
+  if (sendEmailBtn) {
+    sendEmailBtn.addEventListener("click", function () {
+      var subject = encodeURIComponent("Project Inquiry — " + ((clientName && clientName.value.trim()) || "Portfolio Visitor"));
+      var body = encodeURIComponent(buildMessage());
+      window.open("https://mail.google.com/mail/?view=cm&fs=1&to=hsen.mohamed85@gmail.com&su=" + subject + "&body=" + body, "_blank", "noopener,noreferrer");
+    });
+  }
+
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener("click", function () {
+      var email = "hsen.mohamed85@gmail.com";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(function () {
+          var prev = copyEmailBtn.textContent;
+          copyEmailBtn.textContent = "Copied!";
+          window.setTimeout(function () { copyEmailBtn.textContent = prev; }, 1800);
+        });
+      }
+    });
+  }
+
+  // Initialize
+  splitScrubWords();
+  setActiveNav("about");
+  updateScrollEffects();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () {
+      var active = document.querySelector(".nav-link.is-active");
+      if (active) positionNavIndicator(active);
+    });
+  }
+})();
