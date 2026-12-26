@@ -1249,6 +1249,16 @@ main {
   gap: 44px;
 }
 
+.slab-scroll-track {
+  position: relative;
+  min-height: 210vh;
+}
+
+.slab-scroll-track .project-slab {
+  position: sticky;
+  top: 92px;
+}
+
 .project-slab {
   position: sticky;
   top: calc(92px + var(--slab-index, 0) * 18px);
@@ -1432,12 +1442,21 @@ main {
 
 .showcase-pane.is-active {
   display: block;
-  animation: fadeIn 0.3s ease;
+  animation: swipeInNext 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+.showcase-pane.is-active.is-prev {
+  animation-name: swipeInPrev;
+}
+
+@keyframes swipeInNext {
+  from { opacity: 0; transform: translate3d(28px, 0, 0) scale(0.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes swipeInPrev {
+  from { opacity: 0; transform: translate3d(-28px, 0, 0) scale(0.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 
 .showcase-pane img {
@@ -2090,6 +2109,9 @@ main {
   .project-slab {
     position: relative;
     top: 0;
+  }
+  .slab-scroll-track {
+    min-height: auto;
   }
 }
 

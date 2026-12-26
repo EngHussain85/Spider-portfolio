@@ -467,22 +467,69 @@
   }
 
   /* --------------------------------------------------------------------------
-     6. Interactive Project Showcase Tabs & Physics Lab Explorer
+     6. Interactive Project Showcase Tabs (Manual Click + Scroll-Driven Swipe)
      -------------------------------------------------------------------------- */
+  function switchShowcaseTab(showcase, idx, fromScroll) {
+    var tabs = Array.prototype.slice.call(showcase.querySelectorAll(".showcase-tab"));
+    if (!tabs.length) return;
+    idx = Math.max(0, Math.min(tabs.length - 1, idx));
+    var prevIdx = Number(showcase.getAttribute("data-active-idx") || 0);
+    if (prevIdx === idx && showcase.getAttribute("data-initialized") === "1") return;
+    var goingBack = idx < prevIdx;
+    showcase.setAttribute("data-active-idx", String(idx));
+    showcase.setAttribute("data-initialized", "1");
+
+    var activeBtn = tabs[idx];
+    var targetId = activeBtn.getAttribute("data-tab-target");
+    tabs.forEach(function (b, i) {
+      b.classList.toggle("is-active", i === idx);
+    });
+    showcase.querySelectorAll(".showcase-pane").forEach(function (p) {
+      var match = p.id === targetId;
+      p.classList.remove("is-prev");
+      if (match && goingBack) p.classList.add("is-prev");
+      p.classList.toggle("is-active", match);
+    });
+    if (!fromScroll) {
+      var track = showcase.closest("[data-scroll-tabs]");
+      if (track) track.setAttribute("data-manual-lock", "1");
+    }
+  }
+
   var tabButtons = Array.prototype.slice.call(document.querySelectorAll(".showcase-tab"));
   tabButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
       var showcase = btn.closest(".project-slab__showcase");
       if (!showcase) return;
-      var targetId = btn.getAttribute("data-tab-target");
-      showcase.querySelectorAll(".showcase-tab").forEach(function (b) {
-        b.classList.toggle("is-active", b === btn);
-      });
-      showcase.querySelectorAll(".showcase-pane").forEach(function (p) {
-        p.classList.toggle("is-active", p.id === targetId);
-      });
+      var tabs = Array.prototype.slice.call(showcase.querySelectorAll(".showcase-tab"));
+      switchShowcaseTab(showcase, tabs.indexOf(btn), false);
     });
   });
+
+  var scrollTracks = Array.prototype.slice.call(document.querySelectorAll("[data-scroll-tabs]"));
+  function updateScrollTabs() {
+    if (window.innerWidth <= 1024 || !scrollTracks.length) return;
+    scrollTracks.forEach(function (track) {
+      var rect = track.getBoundingClientRect();
+      var scrollable = track.offsetHeight - window.innerHeight;
+      if (scrollable <= 60) return;
+      // Release manual lock once user scrolls cleanly past the track
+      if (rect.top > window.innerHeight * 0.9 || rect.bottom < window.innerHeight * 0.1) {
+        track.removeAttribute("data-manual-lock");
+        return;
+      }
+      if (track.getAttribute("data-manual-lock") === "1") return;
+      var progress = Math.max(0, Math.min(0.999, (-rect.top + 92) / scrollable));
+      var showcase = track.querySelector(".project-slab__showcase");
+      if (!showcase) return;
+      var count = showcase.querySelectorAll(".showcase-tab").length || 3;
+      var targetIdx = Math.floor(progress * count);
+      switchShowcaseTab(showcase, targetIdx, true);
+    });
+  }
+  window.addEventListener("scroll", function () {
+    window.requestAnimationFrame(updateScrollTabs);
+  }, { passive: true });
 
   var expData = {
     mechanics: [
