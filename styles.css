@@ -684,7 +684,7 @@ main {
   height: 100%;
   min-height: 0;
   display: grid;
-  grid-template-columns: minmax(210px, 1fr) clamp(350px, 43vw, 600px) minmax(210px, 1fr);
+  grid-template-columns: minmax(220px, 1fr) clamp(300px, 35vw, 500px) minmax(220px, 1fr);
   grid-template-rows: auto 1fr;
   column-gap: clamp(18px, 2.4vw, 38px);
   align-items: end;
@@ -892,7 +892,7 @@ main {
   align-self: end;
   justify-self: start;
   padding-bottom: clamp(28px, 4.6vh, 48px);
-  max-width: 310px;
+  max-width: 360px;
   font-size: clamp(0.88rem, 1.05vw, 0.96rem);
   color: var(--text-2);
   line-height: 1.62;
@@ -905,41 +905,57 @@ main {
 }
 
 .hero-micro-links {
-  margin-top: 14px;
-  padding-inline-start: 16px;
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-social-btn {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  font-size: 0.84rem;
+  gap: 7px;
+  padding: 8px 13px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.82rem;
   font-weight: 600;
-  color: var(--text-muted);
-}
-
-.hero-micro-links a {
-  position: relative;
   text-decoration: none;
-  transition: color 0.2s;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 20px -14px rgba(0, 0, 0, 0.55);
+  transition:
+    transform 0.22s var(--ease),
+    border-color 0.22s var(--ease),
+    background-color 0.22s var(--ease),
+    color 0.22s var(--ease),
+    box-shadow 0.22s var(--ease);
 }
 
-.hero-micro-links a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2px;
-  height: 1px;
-  background: var(--gold);
-  transform: scaleX(0);
-  transform-origin: center;
+.hero-social-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: var(--gold);
   transition: transform 0.22s var(--ease);
 }
 
-.hero-micro-links a:hover {
-  color: var(--gold);
+.hero-social-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  background: var(--gold-soft);
+  color: var(--gold-bright);
+  box-shadow: 0 12px 24px -12px var(--gold-glow);
 }
 
-.hero-micro-links a:hover::after {
-  transform: scaleX(1);
+.hero-social-btn:hover svg {
+  transform: scale(1.1);
+}
+
+.hero-social-btn:active {
+  transform: translateY(0);
 }
 
 /* Bottom-Right CTA Stack — strictly inside Column 3, mirrored to Column 1 */
@@ -2438,7 +2454,7 @@ main {
   }
   .portrait-stage {
     order: 2;
-    width: min(400px, 92vw);
+    width: min(330px, 84vw);
     max-height: none;
     cursor: pointer;
   }

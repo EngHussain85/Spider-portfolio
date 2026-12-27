@@ -228,14 +228,30 @@
       xCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    function traceScanCircle(targetCtx, cx, cy, r) {
+    // Organic morphing fluid shape path — SINGLE shared path for base cutout,
+    // X-ray reveal, AND glowing golden plasma border (100% locked boundary!)
+    function traceOrganicBlob(targetCtx, cx, cy, r, phase) {
+      var pts = 48;
+      var radBase = Math.max(1, r);
       targetCtx.beginPath();
-      targetCtx.arc(cx, cy, Math.max(0.5, r), 0, Math.PI * 2);
+      for (var i = 0; i <= pts; i++) {
+        var ang = (i / pts) * Math.PI * 2;
+        var wobble =
+          Math.sin(ang * 3 + phase * 2.15) * (radBase * 0.145) +
+          Math.cos(ang * 5 - phase * 1.65) * (radBase * 0.095) +
+          Math.sin(ang * 7 + phase * 3.1) * (radBase * 0.05) +
+          Math.cos(ang * 2 - phase * 0.95) * (radBase * 0.06);
+        var rad = Math.max(2, radBase + wobble);
+        var px = cx + Math.cos(ang) * rad;
+        var py = cy + Math.sin(ang) * rad;
+        if (i === 0) targetCtx.moveTo(px, py);
+        else targetCtx.lineTo(px, py);
+      }
       targetCtx.closePath();
     }
 
     function renderPortrait(now) {
-      var t = now * 0.0012;
+      var t = now * 0.0014;
       if (!cw || !ch || !baseImg.complete || !xrayImg.complete || !baseImg.naturalWidth) {
         window.requestAnimationFrame(renderPortrait);
         return;
@@ -244,9 +260,9 @@
         stage.classList.add("is-canvas-ready");
       }
 
-      energyLevel += ((pointerIn ? 1 : 0) - energyLevel) * 0.16;
+      energyLevel += ((pointerIn ? 1 : 0) - energyLevel) * 0.15;
 
-      // Single unified smoothed scanner position (no orphaned unbordered trail!)
+      // Single unified smoothed scanner position (no unbordered trailing ghost blobs!)
       var targetX = pMouse.x * cw;
       var targetY = pMouse.y * ch;
       if (scanPos.x < 0 || scanPos.y < 0 || (energyLevel < 0.03 && pointerIn)) {
@@ -275,63 +291,59 @@
         return;
       }
 
-      // SINGLE shared radius for cutout, X-ray reveal, AND golden border ring
-      var scanR = Math.min(126, cw * 0.22) * energyLevel;
-      var sx = scanPos.x;
-      var sy = scanPos.y;
+      // Shared base radius + subtle organic drift so the living blob breathes & shifts
+      var scanR = Math.min(120, cw * 0.22) * energyLevel;
+      var sx = scanPos.x + Math.sin(t * 1.4) * 3.5 * energyLevel;
+      var sy = scanPos.y + Math.cos(t * 1.1) * 3.5 * energyLevel;
 
-      // 1) Base portrait with ONE exact circular cutout
+      // 1) Base portrait with ONE exact organic morphing cutout
       bCtx.clearRect(0, 0, cw, ch);
       bCtx.globalCompositeOperation = "source-over";
       bCtx.drawImage(baseImg, 0, CROP_Y, CROP_W, CROP_H, dx, dy, dw, dh);
       bCtx.globalCompositeOperation = "destination-out";
-      traceScanCircle(bCtx, sx, sy, scanR);
+      traceOrganicBlob(bCtx, sx, sy, scanR, t);
       bCtx.fill();
 
-      // 2) Cyber-Spider X-Ray portrait clipped STRICTLY inside the exact same circle
+      // 2) Cyber-Spider X-Ray portrait clipped STRICTLY inside the exact same morphing shape
       xCtx.clearRect(0, 0, cw, ch);
       xCtx.globalCompositeOperation = "source-over";
-      traceScanCircle(xCtx, sx, sy, scanR);
+      traceOrganicBlob(xCtx, sx, sy, scanR, t);
       xCtx.fillStyle = "#000";
       xCtx.fill();
       xCtx.globalCompositeOperation = "source-in";
       xCtx.drawImage(xrayImg, 0, CROP_Y, CROP_W, CROP_H, dx, dy, dw, dh);
 
-      // Subtle inner gold rim glow & precision crosshair strictly clipped inside scanR
+      // Subtle inner gold plasma vignette strictly clipped inside the organic blob
       xCtx.globalCompositeOperation = "source-atop";
-      var innerRim = xCtx.createRadialGradient(sx, sy, Math.max(1, scanR * 0.72), sx, sy, scanR);
+      var pad = scanR * 1.4;
+      var innerRim = xCtx.createRadialGradient(sx, sy, Math.max(1, scanR * 0.65), sx, sy, pad);
       innerRim.addColorStop(0, "rgba(251, 191, 36, 0)");
-      innerRim.addColorStop(0.88, "rgba(251, 191, 36, " + (0.14 * energyLevel).toFixed(3) + ")");
-      innerRim.addColorStop(1, "rgba(251, 191, 36, " + (0.42 * energyLevel).toFixed(3) + ")");
+      innerRim.addColorStop(0.68, "rgba(251, 191, 36, " + (0.14 * energyLevel).toFixed(3) + ")");
+      innerRim.addColorStop(1, "rgba(251, 191, 36, " + (0.38 * energyLevel).toFixed(3) + ")");
       xCtx.fillStyle = innerRim;
-      xCtx.fillRect(sx - scanR, sy - scanR, scanR * 2, scanR * 2);
+      xCtx.fillRect(sx - pad, sy - pad, pad * 2, pad * 2);
 
       // 3) Composite base + clipped X-ray
       ctx.drawImage(offBase, 0, 0, cw, ch);
       ctx.drawImage(offXray, 0, 0, cw, ch);
 
-      // 4) Precision Golden Ring — drawn at the EXACT SAME (sx, sy, scanR) boundary!
+      // 4) Luminous Golden Plasma Border — traced using the EXACT SAME traceOrganicBlob()!
       ctx.save();
-      ctx.beginPath();
-      ctx.arc(sx, sy, scanR, 0, Math.PI * 2);
-      ctx.lineWidth = 2.4;
+      ctx.lineWidth = 2.6;
+      ctx.lineJoin = "round";
       ctx.strokeStyle = "rgba(251, 191, 36, " + (0.94 * energyLevel).toFixed(3) + ")";
-      ctx.shadowColor = "rgba(251, 191, 36, 0.85)";
-      ctx.shadowBlur = 16;
+      ctx.shadowColor = "rgba(251, 191, 36, 0.92)";
+      ctx.shadowBlur = 18;
+      traceOrganicBlob(ctx, sx, sy, scanR, t);
       ctx.stroke();
 
-      // Subtle rotating inner calibration arcs (strictly inside scanR, zero overflow)
+      // Delicate inner highlight wave strictly hugging inside the same organic edge
       if (scanR > 26) {
         ctx.shadowBlur = 0;
-        ctx.lineWidth = 1.1;
-        ctx.strokeStyle = "rgba(253, 230, 138, " + (0.55 * energyLevel).toFixed(3) + ")";
-        var innerArcR = scanR - 6;
-        for (var a = 0; a < 4; a++) {
-          var startA = t * 0.6 + a * (Math.PI / 2);
-          ctx.beginPath();
-          ctx.arc(sx, sy, innerArcR, startA, startA + 0.55);
-          ctx.stroke();
-        }
+        ctx.lineWidth = 1.05;
+        ctx.strokeStyle = "rgba(253, 230, 138, " + (0.48 * energyLevel).toFixed(3) + ")";
+        traceOrganicBlob(ctx, sx, sy, scanR - 4.5, t);
+        ctx.stroke();
       }
       ctx.restore();
 
