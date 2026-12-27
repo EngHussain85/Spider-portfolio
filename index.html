@@ -170,7 +170,7 @@
           <path d="M-90 670 C 170 590, 390 730, 640 650 C 900 570, 1080 740, 1340 660 C 1420 635, 1490 675, 1540 650" stroke="currentColor" stroke-width="1"/>
           <path d="M-40 810 C 230 740, 450 860, 710 790 C 970 720, 1150 860, 1400 790" stroke="currentColor" stroke-width="1"/>
           <!-- Symmetrical Spider-Web center watermark -->
-          <g class="hero-web-lines" transform="translate(720 430)">
+          <g class="hero-web-lines" transform="translate(720 470)">
             <line x1="0" y1="0" x2="0" y2="-460" />
             <line x1="0" y1="0" x2="325" y2="-325" />
             <line x1="0" y1="0" x2="460" y2="0" />
@@ -190,7 +190,7 @@
       </div>
 
       <div class="container hero-stage">
-        <!-- Giant Symmetrical Flanking Wordmark -->
+        <!-- Giant Symmetrical Flanking Wordmark (Top Row) -->
         <div class="hero-wordmark" aria-label="Hussain Spider">
           <div class="hero-wordmark__side hero-wordmark__side--left">
             <h1 class="hero-big-word" data-hover-word>Hussain</h1>
@@ -201,11 +201,29 @@
           </div>
           <div class="hero-wordmark__side hero-wordmark__side--right">
             <span class="hero-big-word hero-big-word--gold" data-hover-word aria-hidden="true">Spider</span>
-            <span class="hero-role-tag" data-i18n="heroRole">Full-Stack Web Developer</span>
+            <div class="hero-identity-row hero-identity-row--right">
+              <span class="hero-identity-note">CS Cohort Leader &middot; FCI</span>
+              <span class="hero-role-pill" data-i18n="heroRole">Full-Stack Web Developer</span>
+            </div>
           </div>
         </div>
 
-        <!-- Centered Interactive Portrait + Organic Fluid Spider X-Ray Canvas -->
+        <!-- Bottom-Left Intro Copy (Strictly clear of portrait column) -->
+        <div class="hero-intro-copy">
+          <p data-i18n="heroSummary">
+            I build full-stack web apps end-to-end.<br />
+            Sharp interfaces in front, Cloudflare &amp; C++ logic behind.
+          </p>
+          <div class="hero-micro-links">
+            <a href="https://github.com/EngHussain85" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <span>&middot;</span>
+            <a href="https://www.linkedin.com/in/engHussain85/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <span>&middot;</span>
+            <a href="https://t.me/EngHussain85" target="_blank" rel="noopener noreferrer">Telegram</a>
+          </div>
+        </div>
+
+        <!-- Centered Interactive Portrait + Precision Golden Circle X-Ray Canvas -->
         <div class="portrait-stage" id="portraitStage" tabindex="0" role="img" aria-label="Hussain Spider portrait — move mouse over portrait to reveal Spider exosuit">
           <div class="portrait-aura" aria-hidden="true"></div>
           <img
@@ -231,37 +249,14 @@
           <canvas class="portrait-canvas" id="portraitCanvas" aria-hidden="true"></canvas>
           <div class="portrait-hint" id="portraitHint">
             <span class="portrait-hint__dot"></span>
-            <span>Move cursor over portrait &middot; Spider X-Ray</span>
+            <span>Hover portrait &middot; Spider X-Ray</span>
           </div>
         </div>
 
-        <!-- Symmetrical Bottom Corner Anchors -->
-        <div class="hero-bottom">
-          <div class="hero-intro-copy">
-            <p data-i18n="heroSummary">
-              I build full-stack web apps end-to-end.<br />
-              Sharp interfaces in front, Cloudflare &amp; C++ logic behind.
-            </p>
-            <div class="hero-micro-links" role="group" aria-label="Social profiles">
-              <a class="hero-social-btn" href="https://github.com/EngHussain85" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
-                <span>GitHub</span>
-              </a>
-              <a class="hero-social-btn" href="https://www.linkedin.com/in/engHussain85/" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-                <span>LinkedIn</span>
-              </a>
-              <a class="hero-social-btn" href="https://t.me/EngHussain85" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
-                <span>Telegram</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="hero-cta-group">
-            <a class="btn btn--primary" href="#work" data-i18n="btnSeeWork">See my work</a>
-            <button class="btn btn--ghost" type="button" data-cv-open data-i18n="btnOpenCv">Open CV</button>
-          </div>
+        <!-- Bottom-Right CTA Stack (Symmetrical counterpart to left column) -->
+        <div class="hero-cta-group">
+          <a class="btn btn--primary" href="#work" data-i18n="btnSeeWork">See my work</a>
+          <button class="btn btn--ghost" type="button" data-cv-open data-i18n="btnOpenCv">Open CV</button>
         </div>
       </div>
     </section>
@@ -858,18 +853,14 @@
       <!-- Footer Meta + Massive Full-Width Wordmark -->
       <footer class="site-footer">
         <div class="container footer-meta">
-          <div class="footer-identity" role="group" aria-label="Identity and quick actions">
-            <a class="footer-btn footer-btn--brand" href="#hero" aria-label="Back to top">Hussain Spider &uarr;</a>
-            <a class="footer-btn" href="#contact">Assiut, Egypt</a>
-            <a class="footer-btn" href="https://github.com/EngHussain85" target="_blank" rel="noopener noreferrer">@EngHussain85 &nearr;</a>
+          <span>Hussain Spider &middot; Assiut, Egypt &middot; @EngHussain85</span>
+          <div class="footer-nav">
+            <a href="#about" data-i18n="navAbout">About</a>
+            <a href="#skills" data-i18n="navSkills">Skills</a>
+            <a href="#work" data-i18n="navWork">Work</a>
+            <a href="#education" data-i18n="navEducation">Education</a>
+            <button type="button" data-cv-open data-i18n="btnOpenCv">Open CV</button>
           </div>
-          <nav class="footer-nav" aria-label="Footer navigation">
-            <a class="footer-btn" href="#about" data-i18n="navAbout">About</a>
-            <a class="footer-btn" href="#skills" data-i18n="navSkills">Skills</a>
-            <a class="footer-btn" href="#work" data-i18n="navWork">Work</a>
-            <a class="footer-btn" href="#education" data-i18n="navEducation">Education</a>
-            <button class="footer-btn footer-btn--primary" type="button" data-cv-open data-i18n="btnOpenCv">Open CV</button>
-          </nav>
         </div>
         <div class="footer-giant" aria-hidden="true">Hussain Spider</div>
       </footer>

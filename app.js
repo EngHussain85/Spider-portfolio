@@ -184,7 +184,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     2B. Organic Fluid Energy Spider X-Ray Canvas (Around Cursor, No Rigid Ring)
+     2B. Precision Golden Circle Spider X-Ray Scanner (Exact Pixel-Locked Mask)
      -------------------------------------------------------------------------- */
   var stage = document.getElementById("portraitStage");
   var canvas = document.getElementById("portraitCanvas");
@@ -199,11 +199,16 @@
     var bCtx = offBase.getContext("2d");
     var xCtx = offXray.getContext("2d");
 
+    // Exact source crop removing transparent top padding above Hussain's hair
+    // Matches CSS .portrait-stage aspect-ratio: 960 / 900 and fallback img crop
+    var CROP_Y = 300;
+    var CROP_W = 960;
+    var CROP_H = 900;
+
     var cw = 0, ch = 0, dpr = 1;
     var pointerIn = false;
-    var trail = [];
-    var MAX_TRAIL = 9;
-    var pMouse = { x: 0.5, y: 0.5 };
+    var pMouse = { x: 0.5, y: 0.68 };
+    var scanPos = { x: -1, y: -1 };
     var energyLevel = 0;
 
     function syncCanvasSize() {
@@ -223,26 +228,14 @@
       xCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    function drawOrganicBlobPath(targetCtx, cx, cy, r, phase) {
-      var pts = 28;
+    function traceScanCircle(targetCtx, cx, cy, r) {
       targetCtx.beginPath();
-      for (var i = 0; i <= pts; i++) {
-        var ang = (i / pts) * Math.PI * 2;
-        var wobble =
-          Math.sin(ang * 3 + phase * 2.1) * (r * 0.14) +
-          Math.cos(ang * 5 - phase * 1.7) * (r * 0.09) +
-          Math.sin(ang * 7 + phase * 3.2) * (r * 0.05);
-        var rad = Math.max(4, r + wobble);
-        var px = cx + Math.cos(ang) * rad;
-        var py = cy + Math.sin(ang) * rad;
-        if (i === 0) targetCtx.moveTo(px, py);
-        else targetCtx.lineTo(px, py);
-      }
+      targetCtx.arc(cx, cy, Math.max(0.5, r), 0, Math.PI * 2);
       targetCtx.closePath();
     }
 
     function renderPortrait(now) {
-      var t = now * 0.0014;
+      var t = now * 0.0012;
       if (!cw || !ch || !baseImg.complete || !xrayImg.complete || !baseImg.naturalWidth) {
         window.requestAnimationFrame(renderPortrait);
         return;
@@ -251,78 +244,95 @@
         stage.classList.add("is-canvas-ready");
       }
 
-      energyLevel += ((pointerIn ? 1 : 0) - energyLevel) * 0.14;
+      energyLevel += ((pointerIn ? 1 : 0) - energyLevel) * 0.16;
 
-      // Update fluid trail nodes
-      if (pointerIn) {
-        var leadX = pMouse.x * cw;
-        var leadY = pMouse.y * ch;
-        if (trail.length === 0) {
-          for (var k = 0; k < MAX_TRAIL; k++) trail.push({ x: leadX, y: leadY });
-        } else {
-          trail[0].x += (leadX - trail[0].x) * 0.34;
-          trail[0].y += (leadY - trail[0].y) * 0.34;
-          for (var j = 1; j < trail.length; j++) {
-            trail[j].x += (trail[j - 1].x - trail[j].x) * 0.36;
-            trail[j].y += (trail[j - 1].y - trail[j].y) * 0.36;
-          }
-        }
+      // Single unified smoothed scanner position (no orphaned unbordered trail!)
+      var targetX = pMouse.x * cw;
+      var targetY = pMouse.y * ch;
+      if (scanPos.x < 0 || scanPos.y < 0 || (energyLevel < 0.03 && pointerIn)) {
+        scanPos.x = targetX;
+        scanPos.y = targetY;
+      } else {
+        scanPos.x += (targetX - scanPos.x) * 0.24;
+        scanPos.y += (targetY - scanPos.y) * 0.24;
       }
 
-      // Compute contain-fit bottom-aligned draw rect
-      var imgAspect = baseImg.naturalWidth / baseImg.naturalHeight;
+      // Compute contain-fit bottom-aligned draw rect using cropped aspect ratio
+      var cropAspect = CROP_W / CROP_H;
       var boxAspect = cw / ch;
       var dw, dh, dx, dy;
-      if (imgAspect > boxAspect) {
-        dw = cw; dh = cw / imgAspect; dx = 0; dy = ch - dh;
+      if (cropAspect > boxAspect) {
+        dw = cw; dh = cw / cropAspect; dx = 0; dy = ch - dh;
       } else {
-        dh = ch; dw = ch * imgAspect; dx = (cw - dw) / 2; dy = 0;
+        dh = ch; dw = ch * cropAspect; dx = (cw - dw) / 2; dy = 0;
       }
 
       ctx.clearRect(0, 0, cw, ch);
 
-      if (energyLevel < 0.015 || trail.length === 0) {
-        ctx.drawImage(baseImg, dx, dy, dw, dh);
+      if (energyLevel < 0.015) {
+        ctx.drawImage(baseImg, 0, CROP_Y, CROP_W, CROP_H, dx, dy, dw, dh);
         window.requestAnimationFrame(renderPortrait);
         return;
       }
 
-      var baseR = Math.min(118, cw * 0.24) * energyLevel;
+      // SINGLE shared radius for cutout, X-ray reveal, AND golden border ring
+      var scanR = Math.min(126, cw * 0.22) * energyLevel;
+      var sx = scanPos.x;
+      var sy = scanPos.y;
 
-      // 1) Base portrait with organic fluid hole punched out (ZERO hoodie leakage!)
+      // 1) Base portrait with ONE exact circular cutout
       bCtx.clearRect(0, 0, cw, ch);
       bCtx.globalCompositeOperation = "source-over";
-      bCtx.drawImage(baseImg, dx, dy, dw, dh);
+      bCtx.drawImage(baseImg, 0, CROP_Y, CROP_W, CROP_H, dx, dy, dw, dh);
       bCtx.globalCompositeOperation = "destination-out";
-      for (var i = 0; i < trail.length; i++) {
-        var rNode = baseR * (1 - i * 0.085);
-        drawOrganicBlobPath(bCtx, trail[i].x, trail[i].y, rNode, t + i * 0.5);
-        bCtx.fill();
-      }
+      traceScanCircle(bCtx, sx, sy, scanR);
+      bCtx.fill();
 
-      // 2) Cyber-Spider X-Ray portrait clipped to the exact same organic fluid rift
+      // 2) Cyber-Spider X-Ray portrait clipped STRICTLY inside the exact same circle
       xCtx.clearRect(0, 0, cw, ch);
       xCtx.globalCompositeOperation = "source-over";
-      for (var m = 0; m < trail.length; m++) {
-        var rNode2 = baseR * (1 - m * 0.085);
-        drawOrganicBlobPath(xCtx, trail[m].x, trail[m].y, rNode2, t + m * 0.5);
-        xCtx.fillStyle = "#000";
-        xCtx.fill();
-      }
+      traceScanCircle(xCtx, sx, sy, scanR);
+      xCtx.fillStyle = "#000";
+      xCtx.fill();
       xCtx.globalCompositeOperation = "source-in";
-      xCtx.drawImage(xrayImg, dx, dy, dw, dh);
+      xCtx.drawImage(xrayImg, 0, CROP_Y, CROP_W, CROP_H, dx, dy, dw, dh);
 
-      // 3) Composite both + luminous organic golden plasma edge around the rift
+      // Subtle inner gold rim glow & precision crosshair strictly clipped inside scanR
+      xCtx.globalCompositeOperation = "source-atop";
+      var innerRim = xCtx.createRadialGradient(sx, sy, Math.max(1, scanR * 0.72), sx, sy, scanR);
+      innerRim.addColorStop(0, "rgba(251, 191, 36, 0)");
+      innerRim.addColorStop(0.88, "rgba(251, 191, 36, " + (0.14 * energyLevel).toFixed(3) + ")");
+      innerRim.addColorStop(1, "rgba(251, 191, 36, " + (0.42 * energyLevel).toFixed(3) + ")");
+      xCtx.fillStyle = innerRim;
+      xCtx.fillRect(sx - scanR, sy - scanR, scanR * 2, scanR * 2);
+
+      // 3) Composite base + clipped X-ray
       ctx.drawImage(offBase, 0, 0, cw, ch);
       ctx.drawImage(offXray, 0, 0, cw, ch);
 
+      // 4) Precision Golden Ring — drawn at the EXACT SAME (sx, sy, scanR) boundary!
       ctx.save();
-      ctx.lineWidth = 2.2;
-      ctx.strokeStyle = "rgba(251, 191, 36, " + (0.85 * energyLevel).toFixed(2) + ")";
-      ctx.shadowColor = "rgba(251, 191, 36, 0.9)";
-      ctx.shadowBlur = 18;
-      drawOrganicBlobPath(ctx, trail[0].x, trail[0].y, baseR, t);
+      ctx.beginPath();
+      ctx.arc(sx, sy, scanR, 0, Math.PI * 2);
+      ctx.lineWidth = 2.4;
+      ctx.strokeStyle = "rgba(251, 191, 36, " + (0.94 * energyLevel).toFixed(3) + ")";
+      ctx.shadowColor = "rgba(251, 191, 36, 0.85)";
+      ctx.shadowBlur = 16;
       ctx.stroke();
+
+      // Subtle rotating inner calibration arcs (strictly inside scanR, zero overflow)
+      if (scanR > 26) {
+        ctx.shadowBlur = 0;
+        ctx.lineWidth = 1.1;
+        ctx.strokeStyle = "rgba(253, 230, 138, " + (0.55 * energyLevel).toFixed(3) + ")";
+        var innerArcR = scanR - 6;
+        for (var a = 0; a < 4; a++) {
+          var startA = t * 0.6 + a * (Math.PI / 2);
+          ctx.beginPath();
+          ctx.arc(sx, sy, innerArcR, startA, startA + 0.55);
+          ctx.stroke();
+        }
+      }
       ctx.restore();
 
       window.requestAnimationFrame(renderPortrait);
@@ -352,8 +362,21 @@
       pointerIn = !pointerIn;
       if (pointerIn) {
         pMouse.x = 0.5;
-        pMouse.y = 0.62;
+        pMouse.y = 0.7;
         if (hint) hint.style.opacity = "0";
+      }
+    });
+
+    // Keyboard toggle for accessibility
+    stage.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        pointerIn = !pointerIn;
+        if (pointerIn) {
+          pMouse.x = 0.5;
+          pMouse.y = 0.7;
+          if (hint) hint.style.opacity = "0";
+        }
       }
     });
   }
@@ -835,12 +858,15 @@
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener("click", function () {
       var email = "hsen.mohamed85@gmail.com";
+      var showCopied = function () {
+        var prev = copyEmailBtn.textContent;
+        copyEmailBtn.textContent = "Copied!";
+        window.setTimeout(function () { copyEmailBtn.textContent = prev; }, 1800);
+      };
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(email).then(function () {
-          var prev = copyEmailBtn.textContent;
-          copyEmailBtn.textContent = "Copied!";
-          window.setTimeout(function () { copyEmailBtn.textContent = prev; }, 1800);
-        });
+        navigator.clipboard.writeText(email).then(showCopied).catch(showCopied);
+      } else {
+        showCopied();
       }
     });
   }
