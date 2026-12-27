@@ -51,15 +51,22 @@
   var topoCanvas = document.getElementById("topoCanvas");
   var topoCtx = topoCanvas ? topoCanvas.getContext("2d") : null;
   var globalMouse = { x: -999, y: -999, tx: -999, ty: -999, active: false };
-  var lightTrail = [];
-  var MAX_LIGHT_TRAIL = 20;
+  var glowParticles = [];
 
   window.addEventListener("pointermove", function (e) {
     globalMouse.tx = e.clientX;
     globalMouse.ty = e.clientY;
     globalMouse.active = true;
-    lightTrail.unshift({ x: e.clientX, y: e.clientY, life: 1 });
-    if (lightTrail.length > MAX_LIGHT_TRAIL) lightTrail.pop();
+    if (glowParticles.length < 24 && Math.random() < 0.45) {
+      glowParticles.push({
+        x: e.clientX + (Math.random() - 0.5) * 18,
+        y: e.clientY + (Math.random() - 0.5) * 18,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: -0.35 - Math.random() * 0.55,
+        r: 1.2 + Math.random() * 2.2,
+        life: 1
+      });
+    }
   }, { passive: true });
 
   window.addEventListener("pointerleave", function () {
@@ -133,33 +140,42 @@
         topoCtx.stroke();
       }
 
-      // Luminous Golden Light Ribbon Trail following mouse across the entire site
-      if (lightTrail.length > 1) {
-        topoCtx.save();
-        topoCtx.lineCap = "round";
-        topoCtx.lineJoin = "round";
-        for (var lt = 0; lt < lightTrail.length - 1; lt++) {
-          var p0 = lightTrail[lt];
-          var p1 = lightTrail[lt + 1];
-          p0.life *= 0.91;
-          var frac = 1 - lt / lightTrail.length;
-          var alpha = Math.max(0, frac * p0.life * (isLight ? 0.55 : 0.72));
-          if (alpha < 0.01) continue;
-          topoCtx.beginPath();
-          topoCtx.moveTo(p0.x, p0.y);
-          topoCtx.lineTo(p1.x, p1.y);
-          topoCtx.strokeStyle = isLight
-            ? "rgba(217, 119, 6, " + alpha.toFixed(3) + ")"
-            : "rgba(251, 191, 36, " + alpha.toFixed(3) + ")";
-          topoCtx.lineWidth = Math.max(0.8, frac * 3.4);
-          topoCtx.shadowColor = isLight ? "rgba(217, 119, 6, 0.5)" : "rgba(251, 191, 36, 0.85)";
-          topoCtx.shadowBlur = 14 * frac;
-          topoCtx.stroke();
+      // Soft Ambient Golden Glow Aura + Floating Dust Spore around Cursor (No harsh line!)
+      if (globalMouse.active && globalMouse.x > -100) {
+        var auraGrad = topoCtx.createRadialGradient(
+          globalMouse.x, globalMouse.y, 0,
+          globalMouse.x, globalMouse.y, 210
+        );
+        if (isLight) {
+          auraGrad.addColorStop(0, "rgba(217, 119, 6, 0.14)");
+          auraGrad.addColorStop(0.45, "rgba(217, 119, 6, 0.05)");
+          auraGrad.addColorStop(1, "rgba(217, 119, 6, 0)");
+        } else {
+          auraGrad.addColorStop(0, "rgba(251, 191, 36, 0.16)");
+          auraGrad.addColorStop(0.45, "rgba(251, 191, 36, 0.055)");
+          auraGrad.addColorStop(1, "rgba(251, 191, 36, 0)");
         }
-        if (lightTrail.length && lightTrail[lightTrail.length - 1].life < 0.03) {
-          lightTrail.pop();
+        topoCtx.fillStyle = auraGrad;
+        topoCtx.beginPath();
+        topoCtx.arc(globalMouse.x, globalMouse.y, 210, 0, Math.PI * 2);
+        topoCtx.fill();
+      }
+
+      for (var gp = glowParticles.length - 1; gp >= 0; gp--) {
+        var pt = glowParticles[gp];
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.life -= 0.022;
+        if (pt.life <= 0) {
+          glowParticles.splice(gp, 1);
+          continue;
         }
-        topoCtx.restore();
+        topoCtx.beginPath();
+        topoCtx.arc(pt.x, pt.y, pt.r * pt.life, 0, Math.PI * 2);
+        topoCtx.fillStyle = isLight
+          ? "rgba(217, 119, 6, " + (pt.life * 0.45).toFixed(3) + ")"
+          : "rgba(251, 191, 36, " + (pt.life * 0.65).toFixed(3) + ")";
+        topoCtx.fill();
       }
 
       window.requestAnimationFrame(drawTopo);
@@ -458,18 +474,26 @@
   }, { passive: true });
 
   /* --------------------------------------------------------------------------
-     5. Interactive 3D Layered Architecture Skills
+     5. Upright Ordered Vertical Card Deck (Done drops down, Next rises up!)
      -------------------------------------------------------------------------- */
   var skillGroups = Array.prototype.slice.call(document.querySelectorAll(".skill-group"));
-  var isoCards = Array.prototype.slice.call(document.querySelectorAll(".iso-card"));
+  var deckCards = Array.prototype.slice.call(document.querySelectorAll("[data-layer-card]"));
+  var deckDots = Array.prototype.slice.call(document.querySelectorAll("[data-layer-btn]"));
+  var deckCounter = document.getElementById("deckCounter");
 
   function activateLayer(idx) {
     skillGroups.forEach(function (g) {
       g.classList.toggle("is-active", Number(g.getAttribute("data-layer")) === idx);
     });
-    isoCards.forEach(function (c) {
-      c.classList.toggle("is-active", Number(c.getAttribute("data-layer-btn")) === idx);
+    deckCards.forEach(function (c) {
+      var ci = Number(c.getAttribute("data-layer-card"));
+      c.classList.toggle("is-active", ci === idx);
+      c.classList.toggle("is-done", ci < idx);
     });
+    deckDots.forEach(function (d) {
+      d.classList.toggle("is-active", Number(d.getAttribute("data-layer-btn")) === idx);
+    });
+    if (deckCounter) deckCounter.textContent = "0" + (idx + 1) + " / 0" + deckCards.length;
   }
 
   skillGroups.forEach(function (group) {
@@ -478,13 +502,11 @@
     group.addEventListener("click", function () { activateLayer(idx); });
   });
 
-  isoCards.forEach(function (card) {
-    var idx = Number(card.getAttribute("data-layer-btn"));
-    card.addEventListener("click", function () {
+  deckDots.forEach(function (dot) {
+    var idx = Number(dot.getAttribute("data-layer-btn"));
+    dot.addEventListener("click", function () {
       activateLayer(idx);
-      if (skillGroups[idx]) {
-        skillGroups[idx].scrollIntoView({ behavior: "smooth", block: "center" });
-      }
+      if (skillGroups[idx]) skillGroups[idx].scrollIntoView({ behavior: "smooth", block: "center" });
     });
   });
 
@@ -765,22 +787,34 @@
   });
 
   /* --------------------------------------------------------------------------
-     9. Interactive Contact Sentence Builder + Copy Email
+     9. Original Interactive Project Brief Builder + Copy Email
      -------------------------------------------------------------------------- */
   var clientName = document.getElementById("clientName");
-  var projectType = document.getElementById("projectType");
-  var projectTimeline = document.getElementById("projectTimeline");
   var projectNotes = document.getElementById("projectNotes");
   var sendTelegramBtn = document.getElementById("sendTelegramBtn");
   var sendEmailBtn = document.getElementById("sendEmailBtn");
   var copyEmailBtn = document.getElementById("copyEmailBtn");
 
+  var selectedService = "a full-stack website";
+  var selectedTimeline = "within a month";
+
+  function bindChipGroup(groupId, onChange) {
+    var el = document.getElementById(groupId);
+    if (!el) return;
+    el.addEventListener("click", function (e) {
+      var btn = e.target.closest(".brief-chip");
+      if (!btn) return;
+      el.querySelectorAll(".brief-chip").forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+      onChange(btn.getAttribute("data-val") || "");
+    });
+  }
+  bindChipGroup("serviceChips", function (v) { selectedService = v; });
+  bindChipGroup("timelineChips", function (v) { selectedTimeline = v; });
+
   function buildMessage() {
     var name = (clientName && clientName.value.trim()) || "there";
-    var type = projectType ? projectType.value : "a full-stack website";
-    var time = projectTimeline ? projectTimeline.value : "within a month";
     var extra = projectNotes && projectNotes.value.trim() ? "\n\nDetails: " + projectNotes.value.trim() : "";
-    return "Hi Hussain, I'm " + name + ". I need " + type + " " + time + "." + extra;
+    return "Hi Hussain, I'm " + name + ". I'm reaching out about " + selectedService + " (" + selectedTimeline + ")." + extra;
   }
 
   if (sendTelegramBtn) {
