@@ -748,13 +748,13 @@ main {
   color: var(--text-2);
 }
 
-/* Centered Interactive Portrait Stage (4:5 exact uploaded photo + fluid X-Ray canvas) */
+/* Centered Interactive Portrait Stage (Bold, commanding scale anchored to bottom edge) */
 .portrait-stage {
   position: relative;
   z-index: 3;
-  height: min(92%, 680px);
+  height: min(108%, 820px);
   width: auto;
-  max-width: 82vw;
+  max-width: 92vw;
   aspect-ratio: 4 / 5;
   margin: auto auto 0;
   cursor: default;
