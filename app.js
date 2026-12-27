@@ -93,8 +93,8 @@
       var isLight = document.documentElement.getAttribute("data-theme") === "light";
 
       if (globalMouse.active) {
-        globalMouse.x += (globalMouse.tx - globalMouse.x) * 0.1;
-        globalMouse.y += (globalMouse.ty - globalMouse.y) * 0.1;
+        globalMouse.x += (globalMouse.tx - globalMouse.x) * 0.38;
+        globalMouse.y += (globalMouse.ty - globalMouse.y) * 0.38;
       }
 
       topoCtx.clearRect(0, 0, topoW, topoH);
