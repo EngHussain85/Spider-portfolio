@@ -51,11 +51,15 @@
   var topoCanvas = document.getElementById("topoCanvas");
   var topoCtx = topoCanvas ? topoCanvas.getContext("2d") : null;
   var globalMouse = { x: -999, y: -999, tx: -999, ty: -999, active: false };
+  var lightTrail = [];
+  var MAX_LIGHT_TRAIL = 20;
 
   window.addEventListener("pointermove", function (e) {
     globalMouse.tx = e.clientX;
     globalMouse.ty = e.clientY;
     globalMouse.active = true;
+    lightTrail.unshift({ x: e.clientX, y: e.clientY, life: 1 });
+    if (lightTrail.length > MAX_LIGHT_TRAIL) lightTrail.pop();
   }, { passive: true });
 
   window.addEventListener("pointerleave", function () {
@@ -127,6 +131,35 @@
           topoCtx.lineWidth = isGoldLine ? 1.4 : 1.05;
         }
         topoCtx.stroke();
+      }
+
+      // Luminous Golden Light Ribbon Trail following mouse across the entire site
+      if (lightTrail.length > 1) {
+        topoCtx.save();
+        topoCtx.lineCap = "round";
+        topoCtx.lineJoin = "round";
+        for (var lt = 0; lt < lightTrail.length - 1; lt++) {
+          var p0 = lightTrail[lt];
+          var p1 = lightTrail[lt + 1];
+          p0.life *= 0.91;
+          var frac = 1 - lt / lightTrail.length;
+          var alpha = Math.max(0, frac * p0.life * (isLight ? 0.55 : 0.72));
+          if (alpha < 0.01) continue;
+          topoCtx.beginPath();
+          topoCtx.moveTo(p0.x, p0.y);
+          topoCtx.lineTo(p1.x, p1.y);
+          topoCtx.strokeStyle = isLight
+            ? "rgba(217, 119, 6, " + alpha.toFixed(3) + ")"
+            : "rgba(251, 191, 36, " + alpha.toFixed(3) + ")";
+          topoCtx.lineWidth = Math.max(0.8, frac * 3.4);
+          topoCtx.shadowColor = isLight ? "rgba(217, 119, 6, 0.5)" : "rgba(251, 191, 36, 0.85)";
+          topoCtx.shadowBlur = 14 * frac;
+          topoCtx.stroke();
+        }
+        if (lightTrail.length && lightTrail[lightTrail.length - 1].life < 0.03) {
+          lightTrail.pop();
+        }
+        topoCtx.restore();
       }
 
       window.requestAnimationFrame(drawTopo);
@@ -570,15 +603,55 @@
   }
 
   /* --------------------------------------------------------------------------
-     7. Theme Toggle (Dark / Light) + Mobile Menu
+     7. Smooth Circular Radial Theme Toggle (Dark / Light) + Mobile Menu
      -------------------------------------------------------------------------- */
   var themeToggle = document.getElementById("themeToggle");
   if (themeToggle) {
-    themeToggle.addEventListener("click", function () {
+    themeToggle.addEventListener("click", function (e) {
       var cur = document.documentElement.getAttribute("data-theme") || "dark";
       var next = cur === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      try { localStorage.setItem("hs-theme", next); } catch (e) {}
+      var applyTheme = function () {
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("hs-theme", next); } catch (err) {}
+      };
+
+      if (document.startViewTransition && !prefersReduced) {
+        var rect = themeToggle.getBoundingClientRect();
+        var x = rect.left + rect.width / 2;
+        var y = rect.top + rect.height / 2;
+        var maxR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+        var transition = document.startViewTransition(applyTheme);
+        transition.ready.then(function () {
+          document.documentElement.animate(
+            { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + maxR + "px at " + x + "px " + y + "px)"] },
+            { duration: 620, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
+          );
+        });
+      } else {
+        document.documentElement.classList.add("theme-transitioning");
+        applyTheme();
+        window.setTimeout(function () {
+          document.documentElement.classList.remove("theme-transitioning");
+        }, 600);
+      }
+    });
+  }
+
+  // Smooth staggered scroll-reveal animations across cards & sections
+  var revealEls = document.querySelectorAll(".skill-group, .edu-card, .more-row, .about-meta-item, .contact-builder, .contact-direct");
+  if (!prefersReduced && "IntersectionObserver" in window) {
+    var revObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          revObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+    revealEls.forEach(function (el, idx) {
+      el.classList.add("anim-reveal");
+      el.style.transitionDelay = ((idx % 4) * 0.065).toFixed(3) + "s";
+      revObs.observe(el);
     });
   }
 
