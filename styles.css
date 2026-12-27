@@ -752,9 +752,9 @@ main {
 .portrait-stage {
   position: relative;
   z-index: 3;
-  height: min(116%, 880px);
+  height: min(124%, 940px);
   width: auto;
-  max-width: 94vw;
+  max-width: 96vw;
   aspect-ratio: 4 / 5;
   margin: auto auto 0;
   cursor: default;
