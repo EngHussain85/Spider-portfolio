@@ -1518,6 +1518,11 @@ main {
   white-space: nowrap;
 }
 
+.work-metric-card__num--text {
+  font-size: clamp(0.96rem, 1.32vw, 1.35rem);
+  letter-spacing: -0.02em;
+}
+
 .work-metric-card__label {
   font-size: 0.92rem;
   font-weight: 700;
