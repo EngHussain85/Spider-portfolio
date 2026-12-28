@@ -211,6 +211,19 @@
     var scanPos = { x: -1, y: -1 };
     var energyLevel = 0;
 
+    // Intro reveal: show full Spider-Man suit first as preloader clears,
+    // then smoothly cross-fade the black hoodie on top of it.
+    var introState = {
+      active: !prefersReduced,
+      startTime: 0,
+      holdMs: 1500,  // clearly hold full Spider suit after center preloader tiles open
+      fadeMs: 1500,  // silky-smooth cross-fade into the black hoodie
+      started: false
+    };
+    function easeInOutCubic(x) {
+      return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    }
+
     function syncCanvasSize() {
       var rect = stage.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
@@ -285,6 +298,33 @@
 
       ctx.clearRect(0, 0, cw, ch);
 
+      // Opening sequence: display full Spider-Man suit first, then fade black hoodie in smoothly
+      if (introState.active) {
+        if (!introState.started) {
+          introState.started = true;
+          // Begin timing once preloader begins opening so the reveal is always visible
+          introState.startTime = now + (preloader && !preloader.classList.contains("is-breaking") ? 1350 : 0);
+        }
+        var elapsed = now - introState.startTime;
+        if (elapsed < introState.holdMs) {
+          ctx.drawImage(xrayImg, 0, CROP_Y, CROP_W, CROP_H, dx, dy, dw, dh);
+          window.requestAnimationFrame(renderPortrait);
+          return;
+        }
+        var fadeProg = (elapsed - introState.holdMs) / introState.fadeMs;
+        if (fadeProg < 1) {
+          var hoodieAlpha = easeInOutCubic(Math.max(0, Math.min(1, fadeProg)));
+          ctx.drawImage(xrayImg, 0, CROP_Y, CROP_W, CROP_H, dx, dy, dw, dh);
+          ctx.save();
+          ctx.globalAlpha = hoodieAlpha;
+          ctx.drawImage(baseImg, 0, CROP_Y, CROP_W, CROP_H, dx, dy, dw, dh);
+          ctx.restore();
+          window.requestAnimationFrame(renderPortrait);
+          return;
+        }
+        introState.active = false;
+      }
+
       if (energyLevel < 0.015) {
         ctx.drawImage(baseImg, 0, CROP_Y, CROP_W, CROP_H, dx, dy, dw, dh);
         window.requestAnimationFrame(renderPortrait);
@@ -358,6 +398,7 @@
       var rect = stage.getBoundingClientRect();
       pMouse.x = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
       pMouse.y = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+      introState.active = false;
       pointerIn = true;
       if (hint) hint.style.opacity = "0";
     };
@@ -371,6 +412,7 @@
     // Touch tap toggle for mobile
     stage.addEventListener("click", function (e) {
       if (e.pointerType !== "touch") return;
+      introState.active = false;
       pointerIn = !pointerIn;
       if (pointerIn) {
         pMouse.x = 0.5;
@@ -383,6 +425,7 @@
     stage.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
+        introState.active = false;
         pointerIn = !pointerIn;
         if (pointerIn) {
           pMouse.x = 0.5;
