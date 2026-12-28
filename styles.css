@@ -1445,6 +1445,52 @@ main {
   color: var(--text-muted);
 }
 
+.work-metrics-bar {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.work-metric-card {
+  padding: 22px 18px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 14px 32px -20px var(--gold-glow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+  transition: transform 0.24s var(--ease), border-color 0.24s var(--ease);
+}
+
+.work-metric-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+}
+
+.work-metric-card__num {
+  font-size: clamp(1.7rem, 2.8vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--gold);
+}
+
+.work-metric-card__label {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.work-metric-card__sub {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
 .work-section {
   padding-top: 24px;
 }
@@ -2452,7 +2498,8 @@ main {
   .contact-grid {
     grid-template-columns: 1fr;
   }
-  .impact-strip {
+  .impact-strip,
+  .work-metrics-bar {
     grid-template-columns: repeat(2, 1fr);
   }
   .skills-visual {
