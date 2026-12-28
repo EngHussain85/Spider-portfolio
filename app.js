@@ -211,17 +211,18 @@
     var scanPos = { x: -1, y: -1 };
     var energyLevel = 0;
 
-    // Intro reveal: show full Spider-Man suit first as preloader clears,
-    // then smoothly cross-fade the black hoodie on top of it.
+    // Opening energy-wave intro: brief Spider-Man reveal as tiles open,
+    // then a fast golden shockwave bursts from the chest spider emblem and
+    // smoothly materializes the black hoodie across the entire body.
     var introState = {
       active: !prefersReduced,
       startTime: 0,
-      holdMs: 1500,  // clearly hold full Spider suit after center preloader tiles open
-      fadeMs: 1500,  // silky-smooth cross-fade into the black hoodie
+      holdMs: 420,   // crisp brief Spider suit flash (doesn't linger too long)
+      fadeMs: 920,   // energetic expanding wave sweeping head-to-shoulders
       started: false
     };
-    function easeInOutCubic(x) {
-      return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    function easeOutCubic(x) {
+      return 1 - Math.pow(1 - x, 3);
     }
 
     function syncCanvasSize() {
@@ -298,12 +299,13 @@
 
       ctx.clearRect(0, 0, cw, ch);
 
-      // Opening sequence: display full Spider-Man suit first, then fade black hoodie in smoothly
+      // Opening sequence: brief Spider-Man suit, then expanding golden energy wave
+      // bursting outward from the glowing chest Spider emblem to reveal the hoodie!
       if (introState.active) {
         if (!introState.started) {
           introState.started = true;
-          // Begin timing once preloader begins opening so the reveal is always visible
-          introState.startTime = now + (preloader && !preloader.classList.contains("is-breaking") ? 1350 : 0);
+          // Start right when preloader begins opening so reveal hits immediately
+          introState.startTime = now + (preloader && !preloader.classList.contains("is-breaking") ? 1400 : 0);
         }
         var elapsed = now - introState.startTime;
         if (elapsed < introState.holdMs) {
@@ -311,14 +313,70 @@
           window.requestAnimationFrame(renderPortrait);
           return;
         }
-        var fadeProg = (elapsed - introState.holdMs) / introState.fadeMs;
-        if (fadeProg < 1) {
-          var hoodieAlpha = easeInOutCubic(Math.max(0, Math.min(1, fadeProg)));
+        var waveProg = (elapsed - introState.holdMs) / introState.fadeMs;
+        if (waveProg < 1) {
+          var ep = easeOutCubic(Math.max(0, Math.min(1, waveProg)));
+          // Exact center of glowing golden Spider emblem inside the cropped draw rect
+          var ox = dx + dw * 0.50;
+          var oy = dy + dh * 0.78;
+          // Max radius covering farthest corner (top of head & outer bottom edges)
+          var maxWaveR = Math.hypot(dw * 0.62, dh * 0.90);
+          var waveR = Math.max(4, maxWaveR * ep);
+          // Smoothly fade the glowing plasma beam out in the final 25% of expansion
+          var beamAlpha = waveProg < 0.72 ? 1 : Math.max(0, (1 - waveProg) / 0.28);
+
+          // 1) Draw full Spider-Man suit underneath
           ctx.drawImage(xrayImg, 0, CROP_Y, CROP_W, CROP_H, dx, dy, dw, dh);
-          ctx.save();
-          ctx.globalAlpha = hoodieAlpha;
-          ctx.drawImage(baseImg, 0, CROP_Y, CROP_W, CROP_H, dx, dy, dw, dh);
-          ctx.restore();
+
+          // 2) Reveal the black hoodie STRICTLY inside the expanding organic energy wave
+          bCtx.clearRect(0, 0, cw, ch);
+          bCtx.globalCompositeOperation = "source-over";
+          traceOrganicBlob(bCtx, ox, oy, waveR, t * 1.8);
+          bCtx.fillStyle = "#000";
+          bCtx.fill();
+          bCtx.globalCompositeOperation = "source-in";
+          bCtx.drawImage(baseImg, 0, CROP_Y, CROP_W, CROP_H, dx, dy, dw, dh);
+
+          // Soft radiant inner golden rim trailing slightly inside the wave front
+          if (beamAlpha > 0.02) {
+            bCtx.globalCompositeOperation = "source-atop";
+            var innerR = Math.max(1, waveR * 0.72);
+            var bandGrad = bCtx.createRadialGradient(ox, oy, innerR, ox, oy, waveR * 1.15);
+            bandGrad.addColorStop(0, "rgba(251, 191, 36, 0)");
+            bandGrad.addColorStop(0.76, "rgba(251, 191, 36, " + (0.20 * beamAlpha).toFixed(3) + ")");
+            bandGrad.addColorStop(1, "rgba(253, 230, 138, " + (0.55 * beamAlpha).toFixed(3) + ")");
+            bCtx.fillStyle = bandGrad;
+            bCtx.fillRect(0, 0, cw, ch);
+          }
+          ctx.drawImage(offBase, 0, 0, cw, ch);
+
+          // 3) Crisp glowing golden shockwave beams clipped cleanly to body silhouette
+          if (beamAlpha > 0.02) {
+            xCtx.clearRect(0, 0, cw, ch);
+            xCtx.globalCompositeOperation = "source-over";
+            xCtx.lineWidth = 5;
+            xCtx.lineJoin = "round";
+            xCtx.strokeStyle = "rgba(251, 191, 36, " + (0.95 * beamAlpha).toFixed(3) + ")";
+            xCtx.shadowColor = "rgba(251, 191, 36, 0.95)";
+            xCtx.shadowBlur = 22;
+            traceOrganicBlob(xCtx, ox, oy, waveR, t * 1.8);
+            xCtx.stroke();
+
+            if (waveR > 28) {
+              xCtx.shadowBlur = 0;
+              xCtx.lineWidth = 1.6;
+              xCtx.strokeStyle = "rgba(254, 243, 199, " + (0.72 * beamAlpha).toFixed(3) + ")";
+              traceOrganicBlob(xCtx, ox, oy, waveR - 14, t * 1.8);
+              xCtx.stroke();
+            }
+            // Clip BOTH rings + glow strictly to opaque silhouette in ONE pass!
+            xCtx.shadowBlur = 0;
+            xCtx.globalCompositeOperation = "destination-in";
+            xCtx.drawImage(baseImg, 0, CROP_Y, CROP_W, CROP_H, dx, dy, dw, dh);
+            xCtx.globalCompositeOperation = "source-over";
+            ctx.drawImage(offXray, 0, 0, cw, ch);
+          }
+
           window.requestAnimationFrame(renderPortrait);
           return;
         }

@@ -684,7 +684,7 @@ main {
   height: 100%;
   min-height: 0;
   display: grid;
-  grid-template-columns: minmax(220px, 1fr) clamp(300px, 35vw, 500px) minmax(220px, 1fr);
+  grid-template-columns: minmax(220px, 1fr) clamp(340px, 39vw, 565px) minmax(220px, 1fr);
   grid-template-rows: auto 1fr;
   column-gap: clamp(18px, 2.4vw, 38px);
   align-items: end;
@@ -2454,7 +2454,7 @@ main {
   }
   .portrait-stage {
     order: 2;
-    width: min(330px, 84vw);
+    width: min(360px, 88vw);
     max-height: none;
     cursor: pointer;
   }
