@@ -1510,13 +1510,12 @@ main {
 }
 
 .work-metric-card__num {
-  font-size: clamp(1.32rem, 2.05vw, 1.92rem);
+  font-size: clamp(1.1rem, 1.72vw, 1.65rem);
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.025em;
   color: var(--gold);
-  max-width: 100%;
-  overflow-wrap: break-word;
+  white-space: nowrap;
 }
 
 .work-metric-card__label {
@@ -1681,10 +1680,10 @@ main {
 
 .project-slab__stats strong {
   display: block;
-  font-size: clamp(1.08rem, 1.55vw, 1.32rem);
+  font-size: clamp(0.98rem, 1.38vw, 1.24rem);
   line-height: 1.18;
   color: var(--gold);
-  overflow-wrap: break-word;
+  white-space: nowrap;
 }
 
 .project-slab__stats span {
