@@ -1519,8 +1519,10 @@ main {
 }
 
 .work-metric-card__num--text {
-  font-size: clamp(0.96rem, 1.32vw, 1.35rem);
+  font-size: clamp(1.05rem, 1.45vw, 1.42rem);
+  line-height: 1.12;
   letter-spacing: -0.02em;
+  white-space: normal;
 }
 
 .work-metric-card__label {
