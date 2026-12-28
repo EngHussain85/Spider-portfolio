@@ -785,11 +785,22 @@
   var caseTitle = document.getElementById("caseModalTitle");
   var caseBody = document.getElementById("caseModalBody");
 
-  document.querySelectorAll("[data-cv-open]").forEach(function (el) {
-    el.addEventListener("click", function (e) {
+  document.addEventListener("click", function (e) {
+    var cvTrigger = e.target.closest("[data-cv-open]");
+    if (cvTrigger) {
       e.preventDefault();
       openModal(cvModal);
-    });
+      return;
+    }
+    var footerLink = e.target.closest(".footer-nav a[href^='#']");
+    if (footerLink) {
+      var targetId = footerLink.getAttribute("href");
+      var targetEl = targetId && targetId.length > 1 ? document.querySelector(targetId) : null;
+      if (targetEl) {
+        e.preventDefault();
+        targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
   });
 
   document.querySelectorAll("[data-case]").forEach(function (el) {

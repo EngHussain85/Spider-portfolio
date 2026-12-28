@@ -2197,6 +2197,8 @@ main {
 
 /* Giant Signature Footer */
 .site-footer {
+  position: relative;
+  z-index: 5;
   margin-top: 76px;
   padding-top: 28px;
   border-top: 1px solid var(--border);
@@ -2204,6 +2206,8 @@ main {
 }
 
 .footer-meta {
+  position: relative;
+  z-index: 6;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -2211,23 +2215,31 @@ main {
   gap: 14px;
   font-size: 0.88rem;
   color: var(--text-muted);
-  margin-bottom: 18px;
+  margin-bottom: 24px;
 }
 
 .footer-nav {
+  position: relative;
+  z-index: 6;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 18px;
 }
 
 .footer-nav a,
 .footer-nav button {
+  position: relative;
+  z-index: 6;
   background: transparent;
   border: 0;
+  padding: 6px 4px;
   text-decoration: none;
   color: var(--text-2);
   cursor: pointer;
+  pointer-events: auto;
   font-size: 0.88rem;
+  transition: color 0.2s;
 }
 
 .footer-nav a:hover,
@@ -2236,6 +2248,9 @@ main {
 }
 
 .footer-giant {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
   text-align: center;
   font-size: clamp(3.4rem, 13.8vw, 13.5rem);
   font-weight: 700;
