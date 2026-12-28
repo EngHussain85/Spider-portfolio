@@ -217,12 +217,12 @@
     var introState = {
       active: !prefersReduced,
       startTime: 0,
-      holdMs: 420,   // crisp brief Spider suit flash (doesn't linger too long)
-      fadeMs: 920,   // energetic expanding wave sweeping head-to-shoulders
+      holdMs: 750,   // clear Spider suit reveal once center preloader tiles open
+      fadeMs: 2200,  // majestic, clearly visible expanding golden shockwave
       started: false
     };
-    function easeOutCubic(x) {
-      return 1 - Math.pow(1 - x, 3);
+    function easeInOutCubic(x) {
+      return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
     }
 
     function syncCanvasSize() {
@@ -304,8 +304,8 @@
       if (introState.active) {
         if (!introState.started) {
           introState.started = true;
-          // Start right when preloader begins opening so reveal hits immediately
-          introState.startTime = now + (preloader && !preloader.classList.contains("is-breaking") ? 1400 : 0);
+          // Start after preloader's center tiles actually clear away so you never miss it
+          introState.startTime = now + (preloader && !preloader.classList.contains("is-breaking") ? 2050 : 0);
         }
         var elapsed = now - introState.startTime;
         if (elapsed < introState.holdMs) {
@@ -315,7 +315,7 @@
         }
         var waveProg = (elapsed - introState.holdMs) / introState.fadeMs;
         if (waveProg < 1) {
-          var ep = easeOutCubic(Math.max(0, Math.min(1, waveProg)));
+          var ep = easeInOutCubic(Math.max(0, Math.min(1, waveProg)));
           // Exact center of glowing golden Spider emblem inside the cropped draw rect
           var ox = dx + dw * 0.50;
           var oy = dy + dh * 0.78;
