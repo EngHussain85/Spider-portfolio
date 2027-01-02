@@ -736,10 +736,10 @@
       title: "Golden Exams — Case Study",
       lead: "Built to replace scattered PDFs and Telegram links for FCI Assiut University students with a single fast, structured study platform.",
       points: [
-        "Unified hub for FCI Assiut subjects — 5 active subjects (Electronics, Organizational Behavior, English 1, Math 1, Drawing) with 6 more on the roadmap.",
-        "Dual study engine: Real Exam Mode (45-minute countdown timer) and Instant Answer Mode with immediate lecture & page citations.",
-        "Smart question filters (All / Wrong / Unanswered / Flagged), randomized exams, local progress tracking, and an anonymous student feedback loop.",
-        "Deployed as a zero-build static platform on Cloudflare Pages for instant mobile & desktop loading across Egypt."
+        "Complete 7-subject FCI Assiut hub — 61 interactive exams & 2,009+ explained questions across Electronics (443), Physics 1 (350), English 1 (301), Organizational Behavior (300), IT Fundamentals (300), Math 1 (260), and Hand Drawing (55).",
+        "Unified Dual Study Engine: Real Exam Mode (countdown timers) & Instant Answer Mode (synced globally across subjects), Mistake Bank, Flagged Questions review, Custom Mock Exam builder with option shuffling, and lecture/page citations.",
+        "Offline-First Installable PWA with one-click per-subject offline caching, bilingual RTL/LTR support, and synced Dark/Light themes.",
+        "Full-Stack Cloudflare Pages Functions + D1 SQL backend powering real-time session/question analytics, idempotent localStorage backfill, Silent Error Radar, Real Page Speed telemetry, and a server-authenticated Leader Console with Multi-Alert targeting."
       ],
       live: "https://hussain-spider-golden-exams.pages.dev",
       code: "https://github.com/EngHussain85/Golden-Exams"
